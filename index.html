@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>MindIsle-Play-islands</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317889a'/%3E%3Cellipse cx='16' cy='23' rx='12' ry='5' fill='%23f6dfa6'/%3E%3Cpath d='M14 22V6l11 5-9 4v7z' fill='%23e64b33'/%3E%3C/svg%3E">
+<meta name="claude:search" content="投影給團體玩的闖關遊戲：海面上有六座島，每座島是一款認知遊戲，完成一題就解鎖下一座島，小船會開過去。包含分類、記憶、注意力、定向感、規劃與問題解決。夜晚海面的風格，每完成一座島，窗戶和燈籠就會亮起來。大字、滑鼠或觸控操作。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--deep:#1d3a40;--paper:#fffefa;--ink:#17323a;--sea:#17889a;--sun:#ffd25e;--flag:#e64b33;--ok:#245943}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--sea);color:var(--ink);font:clamp(16px,1.25vw,28px)/1.35 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button{font:inherit;font-weight:700;color:var(--ink);cursor:pointer;min-height:44px;border:0;border-radius:.6em;padding:.3em .9em;background:var(--paper)}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+header,#bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4em .7em;padding:.4em max(1em,16px);background:var(--deep);color:#fff}
+h1{margin:0;font-size:1.5em;line-height:1.1}
+header p,#bar p{margin:0;flex:1 1 12em;font-weight:700}
+.quiet{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #a0b8b6}
+.go{background:var(--sun)}
+#map{position:relative;flex:1 0 auto;min-height:max(480px,calc(100dvh - 5em));container-type:size;overflow:hidden;background:var(--sea);--w:min(29cqw,45cqh)}
+#map.tall{--w:min(45cqw,30cqh);min-height:660px}
+#sea{position:absolute;inset:0;width:100%;height:100%}
+.isle{position:absolute;width:var(--w);transform:translate(-50%,-50%);padding:0;background:none;border-radius:1em;display:block}
+.isle svg{display:block;width:100%;overflow:visible}
+.isle .art{transition:filter 1s}
+.isle.shut .art{filter:saturate(.2) brightness(.86)}
+.fog,.lock{opacity:0;transition:opacity 1.2s}.shut .fog,.shut .lock{opacity:1}
+.pole{opacity:0}.done .pole{opacity:1}
+.isle:not(.shut):hover .art{filter:brightness(1.06)}
+.sign{display:block;width:fit-content;max-width:100%;margin:-1.1em auto 0;position:relative;padding:.3em .7em .4em;border-radius:.55em;background:var(--paper);box-shadow:0 .2em 0 #0b4e5c;font-size:clamp(14px,min(2cqw,3.1cqh),34px);line-height:1.25;text-align:center}
+.tall .sign{font-size:clamp(14px,min(3.8cqw,2.2cqh),30px)}
+.sign small{display:block;font-size:max(13px,.76em);font-weight:500}
+.shut .sign{background:#d5dfdd;box-shadow:none}
+.now .sign{background:var(--sun)}
+.lv{display:inline-flex;gap:.25em;margin-left:.4em;vertical-align:.02em}.lv i{width:.62em;height:.62em;border-radius:50%;border:2px solid var(--ink)}.lv .f{background:var(--flag);border-color:var(--flag)}
+#boat{position:absolute;width:calc(var(--w)*.3);transform:translate(-50%,-50%);transition:left 2.2s ease-in-out,top 2.2s ease-in-out;pointer-events:none}
+#boat svg{display:block;width:100%;overflow:visible}
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:#f3f2ec;z-index:5}
+#play iframe{flex:1;width:100%;border:0}
+#bar{background:#0e5a68}#bar.win{background:var(--ok)}#bar button{padding-block:.15em}
+dialog{border:0;border-radius:1em;padding:1.4em;max-width:min(34em,calc(100vw - 32px));color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#0b3a45b0}
+dialog h2{margin:0 0 .5em;font-size:1.4em}dialog p{margin:0 0 .9em}
+dialog div{display:flex;flex-wrap:wrap;gap:.6em}dialog button{box-shadow:inset 0 0 0 2px var(--deep)}
+@media(max-width:600px){#bar .quiet{display:none}#bar p{flex-basis:8em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#world{position:relative;width:100%;height:100%}
+body{font-family:"Chiron GoRound TC","Noto Sans TC","Microsoft JhengHei",sans-serif}h1{font-family:"Chiron GoRound TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+@media(max-width:600px){h1{font-size:1.250em;flex-basis:100%}header p{flex-basis:100%}}
+
+:root{--deep:#1f1f4d;--paper:#fff8ea;--ink:#2a2650;--sea:#34357c;--sun:#ffc766;--flag:#e07a3c;--ok:#7a4a12}
+#bar{background:#433f86}#bar.win{background:#7a4a12}
+#map{background:#34357c;--w:min(29cqw,44cqh)}
+.isle .art{transition:none}.isle svg [fill^="var"]{transition:fill 1.8s}
+.isle.shut .art{filter:none}
+.halo{opacity:0;transition:opacity 2s}.now .halo{opacity:.4}.done .halo{opacity:1}
+.sign{box-shadow:0 .2em 0 #1f1f4d;border-radius:1.2em;padding-inline:1em}
+.shut .sign{background:#4a4b93;color:#f0eeff}
+.lead{fill:#fff}
+.isle{--h0b3a45:#1a3150;--h17323a:#212c49;--h1d4f59:#253c5e;--h1f4c73:#263a70;--h2c6e7b:#2d4c76;--h2c7fa8:#2d5695;--h2f6fa3:#2f4d91;--h2f7d4a:#2f5554;--h3f8f5a:#385e5f;--h4a120a:#3f1b28;--h4c8f4a:#405e54;--h4fa463:#426965;--h5a4636:#483746;--h5aa7cf:#486baf;--h5e9db8:#4a66a0;--h7a5230:#5b3d42;--h86c466:#627b67;--h8a5bb0:#64429a;--h8f2414:#67252f;--h8fd0dc:#ffe3a0;--h93341f:#692d36;--h9a6b3c:#6d4b4a;--h9fdcea:#7087c2;--ha9785a:#76525f;--ha9dcf2:#7687c8;--hb57b3a:#7d5349;--hb5def0:#7d88c6;--hb98a5a:#7f5b5f;--hbd5d40:#82434d;--hc1702d:#844e40;--hc4513a:#863d49;--hc8962b:#88623f;--hc8ecf4:#ffe3a0;--hd9b375:#927172;--he64b33:#993a44;--hf08a6d:#9f5b6c;--hf2d9b6:#a0869e;--hf3dfae:#a18999;--hf59a7c:#a26476;--hf6dfa6:#a38993;--hf8e8cf:#a48eaf;--hfbeed2:#a691b2;--hffd25e:#a88262;--hffd992:#a88685;--hfff:#ffe3a0;--hfff0bf:#a892a4;--hfffefa:#ece4f2;}.isle.done{--h0b3a45:#234139;--h17323a:#2e3b32;--h1d4f59:#345247;--h1f4c73:#355058;--h2c6e7b:#416b5d;--h2c7fa8:#41787c;--h2f6fa3:#446c78;--h2f7d4a:#44773d;--h3f8f5a:#528547;--h4a120a:#5c2112;--h4c8f4a:#5e853d;--h4fa463:#61964d;--h5a4636:#6a4b2f;--h5aa7cf:#6a9896;--h5e9db8:#6e9086;--h7a5230:#87542b;--h86c466:#92af4f;--h8a5bb0:#965c81;--h8f2414:#9a3018;--h8fd0dc:#ffefb0;--h93341f:#9e3c20;--h9a6b3c:#a46833;--h9fdcea:#a9c2a8;--ha9785a:#b27347;--ha9dcf2:#b2c2ad;--hb57b3a:#bc7532;--hb5def0:#bcc4ac;--hb98a5a:#c08147;--hbd5d40:#c45d36;--hc1702d:#c76c29;--hc4513a:#ca5432;--hc8962b:#ce8b28;--hc8ecf4:#ffefb0;--hd9b375:#dda259;--he64b33:#e84f2d;--hf08a6d:#f28154;--hf2d9b6:#f3c085;--hf3dfae:#f4c580;--hf59a7c:#f68e5e;--hf6dfa6:#f7c57a;--hf8e8cf:#f9cc96;--hfbeed2:#fbd198;--hffd25e:#ffbb4a;--hffd992:#ffc06d;--hfff:#ffefb0;--hfff0bf:#ffd28b;--hfffefa:#fff6e4;}.isle.shut{--h0b3a45:#474d8c;--h17323a:#484d8a;--h1d4f59:#494f8e;--h1f4c73:#494f92;--h2c6e7b:#4a5293;--h2c7fa8:#4a5399;--h2f6fa3:#4a5298;--h2f7d4a:#4a538c;--h3f8f5a:#4c558e;--h4a120a:#4d4a83;--h4c8f4a:#4d558c;--h4fa463:#4d5690;--h5a4636:#4e4e8a;--h5aa7cf:#4e579f;--h5e9db8:#4e569b;--h7a5230:#515089;--h86c466:#525990;--h8a5bb0:#52509a;--h8f2414:#524c85;--h8fd0dc:#525aa0;--h93341f:#534d86;--h9a6b3c:#53528a;--h9fdcea:#545ba2;--ha9785a:#54538e;--ha9dcf2:#545ba3;--hb57b3a:#55538a;--hb5def0:#555ba3;--hb98a5a:#56548e;--hbd5d40:#56508b;--hc1702d:#565288;--hc4513a:#574f8a;--hc8962b:#575588;--hc8ecf4:#575da4;--hd9b375:#585892;--he64b33:#594f89;--hf08a6d:#5a5491;--hf2d9b6:#5a5b9b;--hf3dfae:#5b5b9a;--hf59a7c:#5b5693;--hf6dfa6:#5b5b99;--hf8e8cf:#5b5c9f;--hfbeed2:#5b5d9f;--hffd25e:#5c5a8f;--hffd992:#5c5b96;--hfff:#5c5ea5;--hfff0bf:#5c5d9c;--hfffefa:#5c5ea4;}#moon{position:absolute;left:66cqw;top:3cqh;width:13cqh;transform:translateX(-50%)}.tall #moon{left:50cqw;top:1cqh;width:8cqh}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><radialGradient id="gl"><stop stop-color="#ffc766" stop-opacity=".85"/><stop offset=".5" stop-color="#ffb45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffb45c" stop-opacity="0"/></radialGradient><linearGradient id="ng" x2="0" y2="1"><stop stop-color="#252560"/><stop offset=".25" stop-color="#5a4a94"/></linearGradient></defs></svg>
+<header><h1>MindIsle-Play-islands</h1><p id="say" aria-live="polite"></p><button id="sail" class="go">出發</button><button id="lead" class="quiet">帶領者設定</button><button id="full" class="quiet">全螢幕</button></header>
+<main id="map"><div id="world"><svg id="sea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff0c4" opacity=".14"/><circle cx="50" cy="50" r="36" fill="#fff0c4"/><path d="M34 44q4 4 8 0M56 44q4 4 8 0M44 56q5 5 11 0" fill="none" stroke="#a5834e" stroke-width="2.500" stroke-linecap="round"/></svg></div></main>
+<section id="play" hidden><div id="bar"><button id="back">回地圖</button><p id="goal" aria-live="polite"></p><button id="next" class="go">開往下一座島</button><button id="full2" class="quiet">全螢幕</button></div></section>
+<dialog id="set" aria-labelledby="seth"><h2 id="seth">帶領者設定</h2><p id="setp"></p><div><button id="all"></button><button id="zero">從頭開始</button><button id="shut" class="go">關閉</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+// 島嶼順序就是解鎖順序。要加新島：加一列，並在 POS 補一個位置
+const ISLES=[
+ {id:'word',n:'詞語接力解謎',s:'分類、語言'},
+ {id:'room',n:'房間記憶偵探',s:'記憶、觀察'},
+ {id:'ticket',n:'車票查驗員',s:'注意力、規則轉換'},
+ {id:'postcard',n:'旅人明信片',s:'定向感、表達'},
+ {id:'dayplan',n:'一日活動規劃師',s:'時間安排、規劃'},
+ {id:'yard',n:'調車場',s:'問題解決'}];
+const POS={wide:[[17,75],[50,77],[83,74],[82,29],[50,31],[18,28]],tall:[[27,85],[73,84],[73,52],[27,51],[27,19],[73,20]]};
+const LEVELS=['初級','中級','高級','挑戰','專家'],KEY='mindisle-v1';
+
+const tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-2.5" y="-12" width="5" height="14" fill="var(--h7a5230)"/><circle cy="-22" r="14" fill="var(--h2f7d4a)"/><path d="M-14-22a14 14 0 0 1 20-12.500a16 16 0 0 0-8 24.500a14 14 0 0 1-12-12" fill="var(--h4fa463)"/></g>`;
+const palm=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 2Q-2-20 6-38l5 2Q4-18 4 2z" fill="var(--h9a6b3c)"/><g fill="var(--h2f7d4a)"><path d="M8-38Q-8-54-22-38Q-6-44 8-36z"/><path d="M8-38Q2-60-12-58Q2-52 8-36z"/><path d="M8-38Q24-54 36-36Q22-44 8-36z" fill="var(--h4fa463)"/><path d="M8-38Q18-62 32-54Q16-50 8-36z" fill="var(--h4fa463)"/></g></g>`;
+const block=(x,y,c,d,t)=>`<path d="M${x+38} ${y}l9-8v38l-9 8z" fill="${d}"/><path d="M${x} ${y}l9-8h38l-9 8z" fill="var(--hfff)" opacity=".75"/><rect x="${x}" y="${y}" width="38" height="38" fill="${c}"/><text x="${x+19}" y="${y+29}" font-size="27" font-weight="700" text-anchor="middle" fill="var(--h17323a)">${t}</text>`;
+const ART={
+ word:palm(52,116,1.1)+block(94,82,'var(--hffd25e)','var(--hc8962b)','詞')+block(144,82,'var(--hf59a7c)','var(--hbd5d40)','語')+block(119,40,'var(--ha9dcf2)','var(--h5e9db8)','字')+tree(212,120,.8),
+ room:tree(48,116,.95)+`<path d="M186 58l20-10v64l-20 10z" fill="var(--hb98a5a)"/><rect x="82" y="58" width="104" height="64" fill="var(--hfbeed2)"/><path d="M72 60L134 18l62 42z" fill="var(--hc4513a)"/><path d="M134 18l24-8 58 40-20 10z" fill="var(--h93341f)"/><path d="M90 84h88v5H90zM90 111h88v5H90z" fill="var(--h9a6b3c)"/><path d="M96 72h14v12H96z" fill="var(--h2f6fa3)"/><path d="M110 75h5v5h-5" fill="none" stroke="var(--h2f6fa3)" stroke-width="2.500"/><circle cx="135" cy="75" r="9" fill="var(--hfff)" stroke="var(--h17323a)" stroke-width="2.500"/><path d="M135 70v5h4" fill="none" stroke="var(--h17323a)" stroke-width="2"/><path d="M156 66h6v18h-6z" fill="var(--he64b33)"/><path d="M163 69h6v15h-6z" fill="var(--h2f7d4a)"/><path d="M98 99h12l-2 12h-8z" fill="var(--hc1702d)"/><circle cx="104" cy="95" r="6" fill="var(--h4fa463)"/><path d="M126 111q0-14 9-14t9 14z" fill="var(--h8a5bb0)"/><path d="M155 111v-9h16v9z" fill="var(--hffd25e)"/>`+tree(220,122,.75),
+ ticket:`<path d="M176 62l18-9v58l-18 9z" fill="var(--ha9785a)"/><rect x="66" y="62" width="110" height="58" fill="var(--hf2d9b6)"/><path d="M56 64l12-20h106l12 20z" fill="var(--h2c6e7b)"/><path d="M174 44l18-8 12 18-18 10z" fill="var(--h1d4f59)"/><rect x="102" y="18" width="38" height="46" fill="var(--hf8e8cf)"/><path d="M140 18l8-5v44l-8 7z" fill="var(--ha9785a)"/><path d="M97 20l24-14 24 14z" fill="var(--h2c6e7b)"/><circle cx="121" cy="39" r="12" fill="var(--hfff)" stroke="var(--h17323a)" stroke-width="2.500"/><path d="M121 31v8h6" fill="none" stroke="var(--h17323a)" stroke-width="2.500"/><path d="M110 120V94a11 11 0 0 1 22 0v26z" fill="var(--h17323a)"/><path d="M76 78h22v16H76zM144 78h22v16h-22z" fill="var(--h8fd0dc)"/><g transform="rotate(-9 210 104)"><path d="M184 90h52v9a5 5 0 0 0 0 10v9h-52v-9a5 5 0 0 0 0-10z" fill="var(--hfffefa)" stroke="var(--h17323a)" stroke-width="2"/><path d="M193 98h22M193 105h34M193 112h16" stroke="var(--he64b33)" stroke-width="3"/></g>`+tree(46,120,.85),
+ postcard:palm(208,118,1.15)+`<g transform="rotate(-6 88 76)"><rect x="40" y="42" width="94" height="66" fill="var(--h0b3a45)" opacity=".25" transform="translate(5 6)"/><rect x="40" y="42" width="94" height="66" fill="var(--hfffefa)"/><rect x="46" y="48" width="82" height="54" fill="var(--h9fdcea)"/><circle cx="110" cy="62" r="8" fill="var(--hffd25e)"/><path d="M46 92l24-30 16 18 12-12 30 26v8H46z" fill="var(--h3f8f5a)"/><path d="M70 62l16 18-10 4z" fill="var(--h2f7d4a)"/><path d="M46 94q14-6 28 0t28 0 26 0v8H46z" fill="var(--h2c7fa8)"/></g><path d="M182 66l9-5v54l-9 7z" fill="var(--h8f2414)"/><path d="M148 122V66a17 17 0 0 1 34 0v56z" fill="var(--he64b33)"/><path d="M165 49a17 17 0 0 1 17 17l9-5a17 17 0 0 0-18-15z" fill="var(--h8f2414)"/><rect x="154" y="70" width="22" height="5" rx="2" fill="var(--h4a120a)"/><rect x="155" y="84" width="20" height="16" fill="var(--hfffefa)"/><path d="M155 84l10 9 10-9" fill="none" stroke="var(--h17323a)" stroke-width="2"/>`,
+ dayplan:tree(54,120,1)+`<path d="M152 34l16-8v88l-16 8z" fill="var(--hb57b3a)"/><rect x="102" y="34" width="50" height="88" fill="var(--hffd992)"/><path d="M96 36l31-28 31 28z" fill="var(--h2f6fa3)"/><path d="M127 8l15-4 32 24-16 8z" fill="var(--h1f4c73)"/><circle cx="127" cy="59" r="18" fill="var(--hfff)" stroke="var(--h17323a)" stroke-width="3"/><path d="M127 47v12l9 5" fill="none" stroke="var(--he64b33)" stroke-width="3.500"/><path d="M117 122V98a10 10 0 0 1 20 0v24z" fill="var(--h7a5230)"/><path d="M137 124q30 0 34 8t42-4" fill="none" stroke="var(--hf3dfae)" stroke-width="8"/><g stroke="var(--h17323a)" stroke-width="2.500"><path d="M186 128V96M214 124V88"/></g><path d="M187 96h20l-5 7 5 7h-20z" fill="var(--he64b33)"/><path d="M215 88h20l-5 7 5 7h-20z" fill="var(--hffd25e)"/>`,
+ yard:tree(214,98,.9)+tree(60,92,.8)+`<path d="M34 124h192M34 131h192" stroke="var(--h5a4636)" stroke-width="3"/><path d="M42 121v13M60 121v13M78 121v13M96 121v13M114 121v13M132 121v13M150 121v13M168 121v13M186 121v13M204 121v13M222 121v13" stroke="var(--h7a5230)" stroke-width="4"/><rect x="46" y="88" width="46" height="30" fill="var(--hffd25e)"/><path d="M46 88l6-6h46l-6 6z" fill="var(--hfff0bf)"/><rect x="97" y="88" width="46" height="30" fill="var(--h5aa7cf)"/><path d="M97 88l6-6h46l-6 6z" fill="var(--hb5def0)"/><text x="69" y="111" font-size="22" font-weight="700" text-anchor="middle" fill="var(--h17323a)">2</text><text x="120" y="111" font-size="22" font-weight="700" text-anchor="middle" fill="var(--h17323a)">1</text><path d="M148 118V66h30v22h36a8 8 0 0 1 8 8v22z" fill="var(--hc4513a)"/><path d="M178 88h36a8 8 0 0 1 8 8h-44z" fill="var(--hf08a6d)"/><rect x="143" y="59" width="40" height="8" fill="var(--h17323a)"/><rect x="154" y="73" width="17" height="15" fill="var(--hc8ecf4)"/><path d="M200 88V72h-4v-6h18v6h-4v16z" fill="var(--h17323a)"/><g fill="var(--hfffefa)"><circle cx="212" cy="54" r="7"/><circle cx="222" cy="43" r="9"/></g><g fill="var(--h17323a)"><circle cx="58" cy="121" r="7"/><circle cx="81" cy="121" r="7"/><circle cx="109" cy="121" r="7"/><circle cx="132" cy="121" r="7"/><circle cx="162" cy="119" r="10"/><circle cx="188" cy="121" r="7"/><circle cx="210" cy="121" r="7"/></g>`};
+const base=i=>`<ellipse class="halo" cx="130" cy="120" rx="150" ry="98" fill="url(#gl)"/><ellipse cx="130" cy="141" rx="128" ry="44" fill="#5558a8"/><g class="halo"><ellipse cx="130" cy="146" rx="122" ry="42" fill="#e8a05c" opacity=".75"/><path d="M60 184h60M96 192h76M150 182h50" stroke="#ffc766" stroke-width="4" stroke-linecap="round" opacity=".8"/></g><g transform="${i%2?'matrix(-1 0 0 1 260 0)':''}"><path d="M20 134Q20 106 74 100T190 100T242 132Q238 166 172 170T60 166T20 134z" fill="var(--hd9b375)"/><path d="M20 128Q20 100 74 94T190 94T242 126Q238 158 172 162T60 158T20 128z" fill="var(--hf6dfa6)"/><path d="M30 119Q36 95 82 88T184 87T230 117Q224 141 166 143T74 141T30 119z" fill="var(--h86c466)"/></g><ellipse cx="146" cy="126" rx="72" ry="10" fill="var(--h4c8f4a)" opacity=".5"/>`;
+const done='<g class="pole"><circle cx="38" cy="88" r="42" fill="url(#gl)"/><path d="M24 136V62h16" fill="none" stroke="#5b3a2a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 62v8" stroke="#5b3a2a" stroke-width="2.500"/><ellipse cx="40" cy="85" rx="15" ry="15" fill="#ff9d4d"/><ellipse cx="40" cy="85" rx="7" ry="15" fill="#ffe08f"/><path d="M32 70h16M32 100h16" stroke="#5b3a2a" stroke-width="4" stroke-linecap="round"/></g>';
+const over='',under='',lockC=['#e4e2ff','#34357c'];
+const seaArt=l=>{const st=[[5,6],[12,13],[24,5],[33,12],[41,4],[59,5],[74,9],[90,5],[96,14],[68,3]].map(([x,y])=>`<path d="M${x} ${y}h0" stroke="#fff3cf" stroke-width="${x%3+3}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('');return '<rect width="100" height="100" fill="url(#ng)"/><path d="M0 24Q14 17 28 23T56 21T82 23T100 19V100H0z" fill="#3f4190"/><path d="M0 50Q20 43 44 51T100 46V100H0z" fill="#383a86"/><path d="M0 78Q26 70 54 79T100 73V100H0z" fill="#30317a"/>'+st};
+const line=on=>on?['#ffc766',9,'0.1 20']:['#7d80cc',5,'0.1 18'],wave='#6a6dbd';
+const isle=(d,i)=>`<svg viewBox="0 0 260 190" aria-hidden="true"><g class="art">${base(i)}<g class="pop">${ART[d.id]}</g>${done}</g>${over}<g class="lock" transform="translate(130 104) scale(.8) translate(-130 -104)"><path d="M116 92V78a14 14 0 0 1 28 0v14" fill="none" stroke="${lockC[0]}" stroke-width="7"/><rect x="106" y="90" width="48" height="38" rx="8" fill="${lockC[0]}"/><circle cx="130" cy="105" r="5" fill="${lockC[1]}"/><path d="M130 106v11" stroke="${lockC[1]}" stroke-width="4"/></g></svg>`;
+let S={done:{},all:false};
+const valid=d=>d&&typeof d==='object'&&d.done&&typeof d.done==='object';
+try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d))S={done:d.done,all:!!d.all}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const got=i=>Array.isArray(S.done[ISLES[i].id])?S.done[ISLES[i].id]:[],clear=i=>got(i).length>0;
+const open=i=>S.all||i===0||clear(i-1)||clear(i);
+const nextUp=()=>ISLES.findIndex((_,i)=>!clear(i));
+let at=-1,frame=null,layout='';
+
+$('world').insertAdjacentHTML('beforeend',ISLES.map((d,i)=>`<button class="isle" id="i-${d.id}">${isle(d,i)}<span class="sign"></span></button>`).join('')+
+`<div id="boat" aria-hidden="true"><svg viewBox="0 0 90 90"><ellipse cx="45" cy="81" rx="40" ry="6" fill="#1d3a5a" opacity=".25"/><path d="M52 6h4v58h-4z" fill="#6b4a35"/><path d="M59 9q26 22 25 47H59z" fill="#f6ead8"/><path d="M59 40q16-2 24 5l1 11H59z" fill="#ffc766"/><path d="M24 64q0-11 12-11t12 11z" fill="#4a3f7c"/><path d="M25 42l1-13 8 7h5l8-7 1 13q0 13-12 13T25 42z" fill="#fff3de"/><path d="M27 31l5 5-5 3zM47 31l-6 5 6 3z" fill="#f0a98c"/><path d="M30 45q2 2 4 0M39 45q2 2 4 0" fill="none" stroke="#2a2650" stroke-width="1.800" stroke-linecap="round"/><path d="M36.500 47.500v2" stroke="#2a2650" stroke-width="1.800"/><path d="M6 62h78q-4 20-18 20H24Q10 82 6 62z" fill="#8a5638"/><path d="M6 62h78l-1 5H7z" fill="#e0a064"/></svg></div>`);
+ISLES.forEach((d,i)=>$('i-'+d.id).onclick=()=>open(i)?enter(i):tell('「'+d.n+'」還沒開放，先完成「'+ISLES[i-1].n+'」。'));
+
+function tell(t){$('say').textContent=t}
+function waves(){return [[8,8],[33,45],[66,10],[92,52],[64,47],[34,92],[6,54],[95,8],[66,95]].map(([x,y])=>`<path d="M${x-2} ${y}q1-1.200 2 0t2 0" fill="none" stroke="${wave}" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}
+function map(){
+ const r=$('map').getBoundingClientRect();layout=innerWidth/innerHeight<.95?'tall':'wide';$('map').className=layout;
+ const P=POS[layout],n=nextUp(),here=n<0?ISLES.length-1:n;
+ $('sea').innerHTML=seaArt(layout)+waves()+P.slice(1).map((p,i)=>{const a=P[i],bend=[(a[0]+p[0])/2+(Math.abs(a[0]-p[0])<3?7:0),(a[1]+p[1])/2+(Math.abs(a[0]-p[0])<3?0:6)];
+  const[c,wd,ds]=line(clear(i));return `<path d="M${a} Q${bend} ${p}" fill="none" stroke="${c}" stroke-width="${wd}" stroke-linecap="round" stroke-dasharray="${ds}" vector-effect="non-scaling-stroke"/>`}).join('');
+ ISLES.forEach((d,i)=>{const b=$('i-'+d.id),L=got(i),o=open(i);b.style.left=P[i][0]+'%';b.style.top=P[i][1]+'%';b.className='isle'+(o?'':' shut')+(L.length?' done':'')+(i===n&&o?' now':'');
+  b.setAttribute('aria-label',`第 ${i+1} 座島，${d.n}，${o?L.length?'已完成 '+L.map(l=>LEVELS[l]).join('、'):'可以玩':'尚未解鎖'}`);
+  b.lastChild.innerHTML=`${i+1}. ${d.n}<small>${o?d.s+(L.length?`<span class="lv">${LEVELS.map((_,l)=>`<i class="${L.includes(l)?'f':''}"></i>`).join('')}</span>`:''):'尚未解鎖'}</small>`});
+ $('boat').style.left=`calc(${P[here][0]}% - var(--w)*.4)`;$('boat').style.top=`calc(${P[here][1]}% + var(--w)*.06)`;
+ $('sail').textContent=n<0?'再玩第一座島':'出發';
+ tell(n<0?'六座島都點亮了，大家一起完成了整趟航程！':n===0?'第一站：'+ISLES[0].n+'。完成一題，就能開往下一座島。':'下一站：'+ISLES[n].n+'。已經完成 '+ISLES.filter((_,i)=>clear(i)).length+' 座島。');
+ $('all').textContent=S.all?'恢復依序解鎖':'開放所有島';
+}
+function goal(win){const last=at===ISLES.length-1;$('bar').className=win?'win':'';$('next').hidden=!win;
+ $('next').textContent=nextUp()<0?'回地圖看成果':'開往下一座島';
+ $('goal').textContent=win||((at+1)+'. '+ISLES[at].n+'：'+(clear(at)?'已經完成過，可以挑戰別的難度。':last?'完成一題，就走完整趟航程。':'完成一題，就能解鎖下一座島。'))}
+function enter(i){at=i;frame=document.createElement('iframe');frame.title=ISLES[i].n;frame.src='games/'+ISLES[i].id+'.html';$('play').append(frame);$('play').hidden=false;goal();$('back').focus({preventScroll:true})}
+function home(){if(frame)frame.remove();frame=null;const was=at;at=-1;$('play').hidden=true;requestAnimationFrame(()=>requestAnimationFrame(map));if(was>=0)$('sail').focus({preventScroll:true})}
+addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||!e.data)return;const d=e.data;
+ if((d.isle==='new'||d.isle==='shown')&&!$('next').hidden)return;
+ if(d.isle==='shown')goal('這題看過答案或示範了。按遊戲裡的「重新開始」或換一題，自己完成一次就能點亮。'),$('bar').className='',$('next').hidden=true;
+ if(d.isle==='new')goal();
+ if(d.isle==='win'&&Number.isInteger(d.level)&&LEVELS[d.level]){const first=!clear(at),L=got(at);if(!L.includes(d.level))S.done[ISLES[at].id]=[...L,d.level].sort();save();
+  goal(first&&nextUp()<0?'完成！六座島都點亮了。':first&&at<ISLES.length-1?'完成！「'+ISLES[at+1].n+'」解鎖了。':'完成「'+LEVELS[d.level]+'」難度！')}});
+const full=()=>{const no=()=>{($('play').hidden?$('say'):$('goal')).textContent='這裡無法切換全螢幕，請改按鍵盤 F11。'};try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen();r&&r.catch(no)}}catch(e){no()}};
+$('full').onclick=$('full2').onclick=full;
+$('back').onclick=$('next').onclick=home;
+$('sail').onclick=()=>enter(Math.max(0,nextUp()));
+const SETP='需要跳過某座島時，可以開放所有島，已經點亮的燈會保留。換一組人玩時，請從頭開始。';let sure=false;
+const calm=()=>{sure=false;$('zero').textContent='從頭開始';$('setp').textContent=SETP};
+$('lead').onclick=()=>{calm();$('set').showModal()};
+$('shut').onclick=()=>$('set').close();
+$('all').onclick=()=>{S.all=!S.all;save();map();$('set').close()};
+$('zero').onclick=()=>{if(!sure){sure=true;$('setp').textContent='所有的燈都會拿掉，只留第一座島開放。確定嗎？';$('zero').textContent='確定，全部清除';return}S={done:{},all:false};save();map();$('set').close()};
+addEventListener('resize',map);
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({done:S.done,all:S.all,at}));
+const start=d=>{if(valid(d)){S={done:d.done,all:!!d.all};if(ISLES[d.at]&&open(d.at)){map();enter(d.at);return}}map()};
+map();if(hot&&hot.ready)hot.ready(start);
+}
+</script></body></html>
