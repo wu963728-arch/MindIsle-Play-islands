@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>MindIsle-Play-islands</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317889a'/%3E%3Cellipse cx='16' cy='23' rx='12' ry='5' fill='%23f6dfa6'/%3E%3Cpath d='M14 22V6l11 5-9 4v7z' fill='%23e64b33'/%3E%3C/svg%3E">
-<meta name="claude:search" content="投影給團體玩的闖關遊戲：海面上有六座島，每座島是一款認知遊戲，完成一題就解鎖下一座島，小船會開過去。包含分類、記憶、注意力、定向感、規劃與問題解決。夜晚海面的風格，每完成一座島，窗戶和燈籠就會亮起來。大字、滑鼠或觸控操作。">
+<meta name="claude:search" content="投影給團體玩的闖關遊戲：六片海、47 座島，每座島是一款認知遊戲，完成一座就解鎖同一片海的下一座島，小船會開過去。包含反應與抑制控制、視覺搜尋、記憶、規劃與問題解決、數字與生活應用。夜晚海面的風格，每完成一座島，窗戶和燈籠就會亮起來。大字、滑鼠或觸控操作。">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700&display=swap">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -17,7 +17,7 @@ h1{margin:0;font-size:1.5em;line-height:1.1}
 header p,#bar p{margin:0;flex:1 1 12em;font-weight:700}
 .quiet{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #a0b8b6}
 .go{background:var(--sun)}
-#map{position:relative;flex:1 0 auto;min-height:max(480px,calc(100dvh - 5em));container-type:size;overflow:hidden;background:var(--sea);--w:min(29cqw,45cqh)}
+#map{position:relative;flex:1 0 auto;min-height:480px;container-type:size;overflow:hidden;background:var(--sea);--w:min(29cqw,45cqh)}
 #map.tall{--w:min(45cqw,30cqh);min-height:660px}
 #sea{position:absolute;inset:0;width:100%;height:100%}
 .isle{position:absolute;width:var(--w);transform:translate(-50%,-50%);padding:0;background:none;border-radius:1em;display:block}
@@ -42,7 +42,7 @@ dialog{border:0;border-radius:1em;padding:1.4em;max-width:min(34em,calc(100vw - 
 dialog::backdrop{background:#0b3a45b0}
 dialog h2{margin:0 0 .5em;font-size:1.4em}dialog p{margin:0 0 .9em}
 dialog div{display:flex;flex-wrap:wrap;gap:.6em}dialog button{box-shadow:inset 0 0 0 2px var(--deep)}
-@media(max-width:600px){#bar .quiet{display:none}#bar p{flex-basis:8em}}
+@media(max-width:600px){#bar #full2{display:none}#bar p{flex-basis:8em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 #world{position:relative;width:100%;height:100%}
@@ -58,24 +58,91 @@ body{font-family:"Chiron GoRound TC","Noto Sans TC","Microsoft JhengHei",sans-se
 .sign{box-shadow:0 .2em 0 #1f1f4d;border-radius:1.2em;padding-inline:1em}
 .shut .sign{background:#4a4b93;color:#f0eeff}
 .lead{fill:#fff}
-.isle{--h0b3a45:#1a3150;--h17323a:#212c49;--h1d4f59:#253c5e;--h1f4c73:#263a70;--h2c6e7b:#2d4c76;--h2c7fa8:#2d5695;--h2f6fa3:#2f4d91;--h2f7d4a:#2f5554;--h3f8f5a:#385e5f;--h4a120a:#3f1b28;--h4c8f4a:#405e54;--h4fa463:#426965;--h5a4636:#483746;--h5aa7cf:#486baf;--h5e9db8:#4a66a0;--h7a5230:#5b3d42;--h86c466:#627b67;--h8a5bb0:#64429a;--h8f2414:#67252f;--h8fd0dc:#ffe3a0;--h93341f:#692d36;--h9a6b3c:#6d4b4a;--h9fdcea:#7087c2;--ha9785a:#76525f;--ha9dcf2:#7687c8;--hb57b3a:#7d5349;--hb5def0:#7d88c6;--hb98a5a:#7f5b5f;--hbd5d40:#82434d;--hc1702d:#844e40;--hc4513a:#863d49;--hc8962b:#88623f;--hc8ecf4:#ffe3a0;--hd9b375:#927172;--he64b33:#993a44;--hf08a6d:#9f5b6c;--hf2d9b6:#a0869e;--hf3dfae:#a18999;--hf59a7c:#a26476;--hf6dfa6:#a38993;--hf8e8cf:#a48eaf;--hfbeed2:#a691b2;--hffd25e:#a88262;--hffd992:#a88685;--hfff:#ffe3a0;--hfff0bf:#a892a4;--hfffefa:#ece4f2;}.isle.done{--h0b3a45:#234139;--h17323a:#2e3b32;--h1d4f59:#345247;--h1f4c73:#355058;--h2c6e7b:#416b5d;--h2c7fa8:#41787c;--h2f6fa3:#446c78;--h2f7d4a:#44773d;--h3f8f5a:#528547;--h4a120a:#5c2112;--h4c8f4a:#5e853d;--h4fa463:#61964d;--h5a4636:#6a4b2f;--h5aa7cf:#6a9896;--h5e9db8:#6e9086;--h7a5230:#87542b;--h86c466:#92af4f;--h8a5bb0:#965c81;--h8f2414:#9a3018;--h8fd0dc:#ffefb0;--h93341f:#9e3c20;--h9a6b3c:#a46833;--h9fdcea:#a9c2a8;--ha9785a:#b27347;--ha9dcf2:#b2c2ad;--hb57b3a:#bc7532;--hb5def0:#bcc4ac;--hb98a5a:#c08147;--hbd5d40:#c45d36;--hc1702d:#c76c29;--hc4513a:#ca5432;--hc8962b:#ce8b28;--hc8ecf4:#ffefb0;--hd9b375:#dda259;--he64b33:#e84f2d;--hf08a6d:#f28154;--hf2d9b6:#f3c085;--hf3dfae:#f4c580;--hf59a7c:#f68e5e;--hf6dfa6:#f7c57a;--hf8e8cf:#f9cc96;--hfbeed2:#fbd198;--hffd25e:#ffbb4a;--hffd992:#ffc06d;--hfff:#ffefb0;--hfff0bf:#ffd28b;--hfffefa:#fff6e4;}.isle.shut{--h0b3a45:#474d8c;--h17323a:#484d8a;--h1d4f59:#494f8e;--h1f4c73:#494f92;--h2c6e7b:#4a5293;--h2c7fa8:#4a5399;--h2f6fa3:#4a5298;--h2f7d4a:#4a538c;--h3f8f5a:#4c558e;--h4a120a:#4d4a83;--h4c8f4a:#4d558c;--h4fa463:#4d5690;--h5a4636:#4e4e8a;--h5aa7cf:#4e579f;--h5e9db8:#4e569b;--h7a5230:#515089;--h86c466:#525990;--h8a5bb0:#52509a;--h8f2414:#524c85;--h8fd0dc:#525aa0;--h93341f:#534d86;--h9a6b3c:#53528a;--h9fdcea:#545ba2;--ha9785a:#54538e;--ha9dcf2:#545ba3;--hb57b3a:#55538a;--hb5def0:#555ba3;--hb98a5a:#56548e;--hbd5d40:#56508b;--hc1702d:#565288;--hc4513a:#574f8a;--hc8962b:#575588;--hc8ecf4:#575da4;--hd9b375:#585892;--he64b33:#594f89;--hf08a6d:#5a5491;--hf2d9b6:#5a5b9b;--hf3dfae:#5b5b9a;--hf59a7c:#5b5693;--hf6dfa6:#5b5b99;--hf8e8cf:#5b5c9f;--hfbeed2:#5b5d9f;--hffd25e:#5c5a8f;--hffd992:#5c5b96;--hfff:#5c5ea5;--hfff0bf:#5c5d9c;--hfffefa:#5c5ea4;}#moon{position:absolute;left:66cqw;top:3cqh;width:13cqh;transform:translateX(-50%)}.tall #moon{left:50cqw;top:1cqh;width:8cqh}
+.isle{--h0b3a45:#1a3150;--h17323a:#212c49;--h1d4f59:#253c5e;--h1f4c73:#263a70;--h2c6e7b:#2d4c76;--h2c7fa8:#2d5695;--h2f6fa3:#2f4d91;--h2f7d4a:#2f5554;--h3f8f5a:#385e5f;--h4a120a:#3f1b28;--h4c8f4a:#405e54;--h4fa463:#426965;--h5a4636:#483746;--h5aa7cf:#486baf;--h5e9db8:#4a66a0;--h7a5230:#5b3d42;--h86c466:#627b67;--h8a5bb0:#64429a;--h8f2414:#67252f;--h8fd0dc:#ffe3a0;--h93341f:#692d36;--h9a6b3c:#6d4b4a;--h9fdcea:#7087c2;--ha9785a:#76525f;--ha9dcf2:#7687c8;--hb57b3a:#7d5349;--hb5def0:#7d88c6;--hb98a5a:#7f5b5f;--hbd5d40:#82434d;--hc1702d:#844e40;--hc4513a:#863d49;--hc8962b:#88623f;--hc8ecf4:#ffe3a0;--hd9b375:#927172;--he64b33:#993a44;--hf08a6d:#9f5b6c;--hf2d9b6:#a0869e;--hf3dfae:#a18999;--hf59a7c:#a26476;--hf6dfa6:#a38993;--hf8e8cf:#a48eaf;--hfbeed2:#a691b2;--hffd25e:#a88262;--hffd992:#a88685;--hfff:#ffe3a0;--hfff0bf:#a892a4;--hfffefa:#ece4f2;}.isle.done{--h0b3a45:#234139;--h17323a:#2e3b32;--h1d4f59:#345247;--h1f4c73:#355058;--h2c6e7b:#416b5d;--h2c7fa8:#41787c;--h2f6fa3:#446c78;--h2f7d4a:#44773d;--h3f8f5a:#528547;--h4a120a:#5c2112;--h4c8f4a:#5e853d;--h4fa463:#61964d;--h5a4636:#6a4b2f;--h5aa7cf:#6a9896;--h5e9db8:#6e9086;--h7a5230:#87542b;--h86c466:#92af4f;--h8a5bb0:#965c81;--h8f2414:#9a3018;--h8fd0dc:#ffefb0;--h93341f:#9e3c20;--h9a6b3c:#a46833;--h9fdcea:#a9c2a8;--ha9785a:#b27347;--ha9dcf2:#b2c2ad;--hb57b3a:#bc7532;--hb5def0:#bcc4ac;--hb98a5a:#c08147;--hbd5d40:#c45d36;--hc1702d:#c76c29;--hc4513a:#ca5432;--hc8962b:#ce8b28;--hc8ecf4:#ffefb0;--hd9b375:#dda259;--he64b33:#e84f2d;--hf08a6d:#f28154;--hf2d9b6:#f3c085;--hf3dfae:#f4c580;--hf59a7c:#f68e5e;--hf6dfa6:#f7c57a;--hf8e8cf:#f9cc96;--hfbeed2:#fbd198;--hffd25e:#ffbb4a;--hffd992:#ffc06d;--hfff:#ffefb0;--hfff0bf:#ffd28b;--hfffefa:#fff6e4;}.isle.shut{--h0b3a45:#474d8c;--h17323a:#484d8a;--h1d4f59:#494f8e;--h1f4c73:#494f92;--h2c6e7b:#4a5293;--h2c7fa8:#4a5399;--h2f6fa3:#4a5298;--h2f7d4a:#4a538c;--h3f8f5a:#4c558e;--h4a120a:#4d4a83;--h4c8f4a:#4d558c;--h4fa463:#4d5690;--h5a4636:#4e4e8a;--h5aa7cf:#4e579f;--h5e9db8:#4e569b;--h7a5230:#515089;--h86c466:#525990;--h8a5bb0:#52509a;--h8f2414:#524c85;--h8fd0dc:#525aa0;--h93341f:#534d86;--h9a6b3c:#53528a;--h9fdcea:#545ba2;--ha9785a:#54538e;--ha9dcf2:#545ba3;--hb57b3a:#55538a;--hb5def0:#555ba3;--hb98a5a:#56548e;--hbd5d40:#56508b;--hc1702d:#565288;--hc4513a:#574f8a;--hc8962b:#575588;--hc8ecf4:#575da4;--hd9b375:#585892;--he64b33:#594f89;--hf08a6d:#5a5491;--hf2d9b6:#5a5b9b;--hf3dfae:#5b5b9a;--hf59a7c:#5b5693;--hf6dfa6:#5b5b99;--hf8e8cf:#5b5c9f;--hfbeed2:#5b5d9f;--hffd25e:#5c5a8f;--hffd992:#5c5b96;--hfff:#5c5ea5;--hfff0bf:#5c5d9c;--hfffefa:#5c5ea4;}.isle{--h5f767c:#4b5176;--ha9b8bc:#7674a2;--hf0883c:#9f5a4a;}.isle.done{--h5f767c:#6f715e;--ha9b8bc:#b2a689;--hf0883c:#f27f33;}.isle.shut{--h5f767c:#4e5393;--ha9b8bc:#54589c;--hf0883c:#5a548a;}
+.isle svg [stroke^="var"]{transition:stroke 1.8s}
+#seas{flex:none;display:flex;flex-wrap:wrap;align-items:stretch;gap:.4em;padding:.4em max(1em,16px);background:#2a2a66;color:#fff}
+#seas .tab{flex:1 1 0;min-width:6.5em;padding:.25em .5em;border-radius:.8em;background:#4a4b93;color:#fff;line-height:1.2}
+#seas .tab small{display:block;font-weight:500;font-size:max(13px,.72em)}
+#seas .tab[aria-selected=true]{background:var(--sun);color:var(--ink)}
+#seas .full b::after{content:" ●";color:#ffc766}#seas .full[aria-selected=true] b::after{color:#b0561f}
+#pages{display:flex;align-items:center;gap:.3em}#pages span{min-width:3.4em;text-align:center;font-weight:700;white-space:nowrap}
+#pages button{padding:.2em .55em;min-width:44px;background:var(--paper)}#pages svg{display:block;width:1.3em;margin:auto;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}#pages button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){#seas .tab{flex:1 1 30%}#pages{flex:1 1 100%;justify-content:center}}
+#moon{position:absolute;left:66cqw;top:3cqh;width:13cqh;transform:translateX(-50%)}.tall #moon{left:50cqw;top:1cqh;width:8cqh}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><radialGradient id="gl"><stop stop-color="#ffc766" stop-opacity=".85"/><stop offset=".5" stop-color="#ffb45c" stop-opacity=".35"/><stop offset="1" stop-color="#ffb45c" stop-opacity="0"/></radialGradient><linearGradient id="ng" x2="0" y2="1"><stop stop-color="#252560"/><stop offset=".25" stop-color="#5a4a94"/></linearGradient></defs></svg>
 <header><h1>MindIsle-Play-islands</h1><p id="say" aria-live="polite"></p><button id="sail" class="go">出發</button><button id="lead" class="quiet">帶領者設定</button><button id="full" class="quiet">全螢幕</button></header>
+<nav id="seas" aria-label="選擇海域"></nav>
 <main id="map"><div id="world"><svg id="sea" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff0c4" opacity=".14"/><circle cx="50" cy="50" r="36" fill="#fff0c4"/><path d="M34 44q4 4 8 0M56 44q4 4 8 0M44 56q5 5 11 0" fill="none" stroke="#a5834e" stroke-width="2.500" stroke-linecap="round"/></svg></div></main>
-<section id="play" hidden><div id="bar"><button id="back">回地圖</button><p id="goal" aria-live="polite"></p><button id="next" class="go">開往下一座島</button><button id="full2" class="quiet">全螢幕</button></div></section>
+<section id="play" hidden><div id="bar"><button id="back">回地圖</button><p id="goal" aria-live="polite"></p><button id="mark" class="quiet">帶領者標記完成</button><button id="next" class="go">開往下一座島</button><button id="full2" class="quiet">全螢幕</button></div></section>
 <dialog id="set" aria-labelledby="seth"><h2 id="seth">帶領者設定</h2><p id="setp"></p><div><button id="all"></button><button id="zero">從頭開始</button><button id="shut" class="go">關閉</button></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
-// 島嶼順序就是解鎖順序。要加新島：加一列，並在 POS 補一個位置
-const ISLES=[
- {id:'word',n:'詞語接力解謎',s:'分類、語言'},
- {id:'room',n:'房間記憶偵探',s:'記憶、觀察'},
- {id:'ticket',n:'車票查驗員',s:'注意力、規則轉換'},
- {id:'postcard',n:'旅人明信片',s:'定向感、表達'},
- {id:'dayplan',n:'一日活動規劃師',s:'時間安排、規劃'},
- {id:'yard',n:'調車場',s:'問題解決'}];
-const POS={wide:[[17,75],[50,77],[83,74],[82,29],[50,31],[18,28]],tall:[[27,85],[73,84],[73,52],[27,51],[27,19],[73,20]]};
+// 一片海是一個主題，海裡的島依序解鎖，順序就是陣列順序；每片海的第一座島一開始就開放。
+// 啟航海的六款有五級難度（lv），檔案是 games/<id>.html；其他是 games/<id>/index.html。
+// 要加新島：在這裡加一列，並在 ART 補一張小圖。每頁最多六座島，超過會自動分頁。
+const SEAS=[
+ {n:'啟航海',t:'綜合暖身',l:[
+  ['word','詞語接力解謎','分類、語言'],
+  ['room','房間記憶偵探','記憶、觀察'],
+  ['ticket','車票查驗員','注意力、規則轉換'],
+  ['postcard','旅人明信片','定向感、表達'],
+  ['dayplan','一日活動規劃師','時間安排、規劃'],
+  ['yard','調車場','問題解決']]},
+ {n:'微風海',t:'反應與專注',l:[
+  ['balloon-pop','氣球拍拍樂','視覺注意、反應抑制'],
+  ['left-right-pat','左右拍拍','左右辨識、雙側協調'],
+  ['traffic-light','紅綠燈快反應','抑制控制、坐姿動作'],
+  ['life-catch','生活接接樂','視動協調、反應時機'],
+  ['whack-a-mole','打地鼠樂園','選擇性注意'],
+  ['supermarket-sort','超市閃電分類員','分類、規則轉換'],
+  ['christmas-hockey','聖誕冰球場','視覺追蹤、干擾抑制'],
+  ['tofu-tower','豆腐高高塔','時機控制、持續注意'],
+  ['reaction-playground','反應力遊樂園','啟動與抑制'],
+  ['signal-monitor','城市訊號監控員','持續性注意'],
+  ['stroop-gonogo','認知反應力訓練室','抑制、認知彈性']]},
+ {n:'星光海',t:'視覺搜尋',l:[
+  ['halloween-find','萬聖節找找樂','視覺搜尋、低刺激'],
+  ['winter-treasure','冬季尋寶隊','圖形背景區辨'],
+  ['treasure-squad','尋寶特攻隊','視覺比對、找相同'],
+  ['winter-ispy','冬日尋寶 I SPY','視覺搜尋'],
+  ['halloween-ispy','萬聖節大搜索','圖形背景區辨'],
+  ['halloween-eyes','萬聖節眼力挑戰','選擇性注意'],
+  ['spot-the-diff','大家來找碴','比對注意'],
+  ['fruit-vision','水果視野掃描','視覺掃描、空間注意'],
+  ['grid-challenge','格子大挑戰','視空間建構']]},
+ {n:'月影海',t:'記憶',l:[
+  ['memory-pairs','一起找一對','視覺記憶、配對'],
+  ['memory-trio','記憶三合一','視覺記憶、找共同'],
+  ['daily-objects','生活物品變變變','觀察記憶、找變化'],
+  ['mahjong-bingo','夜市麻將賓果','視空間記憶'],
+  ['block-changes','積木變變變','視覺記憶、找變化'],
+  ['missing-showcase','消失的展示櫃','空間記憶'],
+  ['block-detective','積木偵探','視空間記憶、輪流出題'],
+  ['ot-memory-cloud','OT 記憶翻牌','記憶翻牌、紀錄']]},
+ {n:'燈塔海',t:'規劃與解題',l:[
+  ['traffic-puzzle','讓紅車出發','空間推理、計畫順序'],
+  ['maze-delivery','迷宮送貨員','路徑規劃'],
+  ['laundry-station','洗衣工作站','日常功能、順序組織'],
+  ['pipe-connect','水管接接樂','空間推理'],
+  ['color-exit','積木逃脫大挑戰','步驟規劃'],
+  ['tower-of-hanoi','河內塔','規劃、前瞻思考'],
+  ['red-car-escape','紅車大突圍','彈性思考']]},
+ {n:'潮汐海',t:'數字與生活',l:[
+  ['clock-reading','時鐘讀讀看','時間概念'],
+  ['four-numbers','四數大作戰','數字辨識'],
+  ['shopping-cashier','購物收銀找零','心算、金錢運算'],
+  ['four-color','四色排排隊','數字序列、分類'],
+  ['living-decision','生活決策室','預算規劃、生活決策'],
+  ['number-tiles','數字拼牌大冒險','數字組合、計畫']]}];
+const ISLES=SEAS.flatMap((s,a)=>s.l.map(([id,n,t],k)=>({id,n,s:t,sea:a,k,lv:a===0})));
+const FIRST=SEAS.map((_,a)=>ISLES.findIndex(d=>d.sea===a));
+// 11 座分 6+5、9 座分 5+4，每頁數量盡量平均
+const PAGES=SEAS.map((s,a)=>{const n=s.l.length,p=Math.ceil(n/6),r=[];let i=FIRST[a];for(let k=0;k<p;k++){const c=Math.ceil((FIRST[a]+n-i)/(p-k));r.push([...Array(c)].map((_,j)=>i+j));i+=c}return r});
+const POS={wide:{3:[[20,68],[51,48],[82,70]],4:[[20,71],[53,77],[83,55],[42,30]],5:[[17,75],[50,77],[83,74],[82,29],[36,31]],6:[[17,75],[50,77],[83,74],[82,29],[50,31],[18,28]]},
+ tall:{3:[[28,79],[72,53],[30,25]],4:[[27,83],[73,66],[27,47],[73,24]],5:[[27,84],[73,78],[73,48],[27,50],[30,20]],6:[[27,85],[73,84],[73,52],[27,51],[27,19],[73,20]]}};
+// 不是「玩完一回合」就算完成的遊戲，另外寫清楚條件
+const HOW={'clock-reading':'答對五題，','shopping-cashier':'答對五題，','traffic-puzzle':'讓紅車開到出口，','red-car-escape':'讓紅車開到出口，','maze-delivery':'送達一次貨物，','pipe-connect':'接通一題水管，','color-exit':'把積木全部送出場，','tower-of-hanoi':'搬完整座塔，','living-decision':'完成一題採購，','grid-challenge':'完成一題，','spot-the-diff':'找出全部不同處，','memory-trio':'完成其中一款小遊戲，','block-detective':'公布一次變化答案，'};
 const LEVELS=['初級','中級','高級','挑戰','專家'],KEY='mindisle-v1';
 
 const tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-2.5" y="-12" width="5" height="14" fill="var(--h7a5230)"/><circle cy="-22" r="14" fill="var(--h2f7d4a)"/><path d="M-14-22a14 14 0 0 1 20-12.500a16 16 0 0 0-8 24.500a14 14 0 0 1-12-12" fill="var(--h4fa463)"/></g>`;
@@ -88,6 +155,57 @@ const ART={
  postcard:palm(208,118,1.15)+`<g transform="rotate(-6 88 76)"><rect x="40" y="42" width="94" height="66" fill="var(--h0b3a45)" opacity=".25" transform="translate(5 6)"/><rect x="40" y="42" width="94" height="66" fill="var(--hfffefa)"/><rect x="46" y="48" width="82" height="54" fill="var(--h9fdcea)"/><circle cx="110" cy="62" r="8" fill="var(--hffd25e)"/><path d="M46 92l24-30 16 18 12-12 30 26v8H46z" fill="var(--h3f8f5a)"/><path d="M70 62l16 18-10 4z" fill="var(--h2f7d4a)"/><path d="M46 94q14-6 28 0t28 0 26 0v8H46z" fill="var(--h2c7fa8)"/></g><path d="M182 66l9-5v54l-9 7z" fill="var(--h8f2414)"/><path d="M148 122V66a17 17 0 0 1 34 0v56z" fill="var(--he64b33)"/><path d="M165 49a17 17 0 0 1 17 17l9-5a17 17 0 0 0-18-15z" fill="var(--h8f2414)"/><rect x="154" y="70" width="22" height="5" rx="2" fill="var(--h4a120a)"/><rect x="155" y="84" width="20" height="16" fill="var(--hfffefa)"/><path d="M155 84l10 9 10-9" fill="none" stroke="var(--h17323a)" stroke-width="2"/>`,
  dayplan:tree(54,120,1)+`<path d="M152 34l16-8v88l-16 8z" fill="var(--hb57b3a)"/><rect x="102" y="34" width="50" height="88" fill="var(--hffd992)"/><path d="M96 36l31-28 31 28z" fill="var(--h2f6fa3)"/><path d="M127 8l15-4 32 24-16 8z" fill="var(--h1f4c73)"/><circle cx="127" cy="59" r="18" fill="var(--hfff)" stroke="var(--h17323a)" stroke-width="3"/><path d="M127 47v12l9 5" fill="none" stroke="var(--he64b33)" stroke-width="3.500"/><path d="M117 122V98a10 10 0 0 1 20 0v24z" fill="var(--h7a5230)"/><path d="M137 124q30 0 34 8t42-4" fill="none" stroke="var(--hf3dfae)" stroke-width="8"/><g stroke="var(--h17323a)" stroke-width="2.500"><path d="M186 128V96M214 124V88"/></g><path d="M187 96h20l-5 7 5 7h-20z" fill="var(--he64b33)"/><path d="M215 88h20l-5 7 5 7h-20z" fill="var(--hffd25e)"/>`,
  yard:tree(214,98,.9)+tree(60,92,.8)+`<path d="M34 124h192M34 131h192" stroke="var(--h5a4636)" stroke-width="3"/><path d="M42 121v13M60 121v13M78 121v13M96 121v13M114 121v13M132 121v13M150 121v13M168 121v13M186 121v13M204 121v13M222 121v13" stroke="var(--h7a5230)" stroke-width="4"/><rect x="46" y="88" width="46" height="30" fill="var(--hffd25e)"/><path d="M46 88l6-6h46l-6 6z" fill="var(--hfff0bf)"/><rect x="97" y="88" width="46" height="30" fill="var(--h5aa7cf)"/><path d="M97 88l6-6h46l-6 6z" fill="var(--hb5def0)"/><text x="69" y="111" font-size="22" font-weight="700" text-anchor="middle" fill="var(--h17323a)">2</text><text x="120" y="111" font-size="22" font-weight="700" text-anchor="middle" fill="var(--h17323a)">1</text><path d="M148 118V66h30v22h36a8 8 0 0 1 8 8v22z" fill="var(--hc4513a)"/><path d="M178 88h36a8 8 0 0 1 8 8h-44z" fill="var(--hf08a6d)"/><rect x="143" y="59" width="40" height="8" fill="var(--h17323a)"/><rect x="154" y="73" width="17" height="15" fill="var(--hc8ecf4)"/><path d="M200 88V72h-4v-6h18v6h-4v16z" fill="var(--h17323a)"/><g fill="var(--hfffefa)"><circle cx="212" cy="54" r="7"/><circle cx="222" cy="43" r="9"/></g><g fill="var(--h17323a)"><circle cx="58" cy="121" r="7"/><circle cx="81" cy="121" r="7"/><circle cx="109" cy="121" r="7"/><circle cx="132" cy="121" r="7"/><circle cx="162" cy="119" r="10"/><circle cx="188" cy="121" r="7"/><circle cx="210" cy="121" r="7"/></g>`};
+// 以下 41 座島的小圖都用這幾個簡單筆刷拼成；顏色會依「未解鎖／可玩／已點亮」自動換
+const f=c=>`var(--h${c})`,R=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f(c)}"/>`,C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f(c)}"/>`,E=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f(c)}"/>`,P=(d,c)=>`<path d="${d}" fill="${f(c)}"/>`,L=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${f(c)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,X=(x,y,s,c,t)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${f(c)}">${t}</text>`,G=(t,s)=>`<g transform="${t}">${s}</g>`;
+const ink='17323a',red='e64b33',dred='8f2414',yel='ffd25e',gold='c8962b',grn='4fa463',dgrn='2f7d4a',blu='5aa7cf',dblu='2f6fa3',navy='1f4c73',sky='a9dcf2',pur='8a5bb0',pink='f59a7c',ora='f0883c',dora='c1702d',wht='fffefa',crm='f8e8cf',tan='f2d9b6',wood='b98a5a',brn='7a5230',dbrn='5a4636',glow='c8ecf4',gry='a9b8bc',dgry='5f767c';
+const glass=(x,y,k=1,r=0)=>G(`translate(${x} ${y}) rotate(${r}) scale(${k})`,L('M13 13L32 32',brn,9)+C(0,0,20,ink)+C(0,0,15,glow)+L('M-8-3a9 9 0 0 1 7-6',wht,3));
+const car=(x,y,c,d,k=1)=>G(`translate(${x} ${y}) scale(${k})`,P('M12 0Q16-22 30-22H52Q64-22 72 0z',d)+P('M20-1Q23-17 32-17H40V-1zM44-17H51Q59-17 64-1H44z',glow)+R(0,-2,88,20,c,7)+R(80,2,8,7,yel,2)+C(20,18,10,ink)+C(20,18,4,gry)+C(68,18,10,ink)+C(68,18,4,gry));
+const card=(x,y,w,h,r,s)=>G(`translate(${x} ${y}) rotate(${r})`,R(-w/2+4,-h/2+4,w,h,ink,6).replace('/>',' opacity=".25"/>')+R(-w/2,-h/2,w,h,wht,6)+s);
+const box3=(x,y,s,c,d,t='')=>P(`M${x+s} ${y}l${s*.24} ${-s*.2}v${s}l${-s*.24} ${s*.2}z`,d)+P(`M${x} ${y}l${s*.24} ${-s*.2}h${s}l${-s*.24} ${s*.2}z`,wht)+R(x,y,s,s,c)+(t===''?'':X(x+s/2,y+s*.76,s*.72,ink,t));
+const cherry=(x,y,k=1)=>G(`translate(${x} ${y}) scale(${k})`,L('M-7 6Q-4-8 6-14Q8-4 9 5',dgrn,3)+P('M6-14Q16-20 20-11Q12-8 6-14z',grn)+C(-8,11,8,red)+C(10,10,8,red));
+Object.assign(ART,{
+'balloon-pop':tree(212,120,.8)+L('M128 122Q100 96 88 66M128 122Q128 90 132 50M128 122Q158 98 172 70',ink,2)+[[86,42,red,dred],[132,26,yel,gold],[174,46,blu,dblu]].map(([x,y,c,d])=>P(`M${x-5} ${y+30}h10l-5-8z`,d)+E(x,y,21,25,c)+L(`M${x-11} ${y-6}q2-9 9-11`,wht,3.5)).join('')+R(114,112,28,12,brn,3),
+'whack-a-mole':[[90,116],[164,120]].map(([x,y],i)=>E(x,y,32,10,dbrn)+P(`M${x-22} ${y+2}V${y-26-i*6}a22 22 0 0 1 44 0v${28+i*6}q-22 8-44 0z`,brn)+E(x,y-18-i*6,14,10,tan)+C(x-9,y-32-i*6,3.2,ink)+C(x+9,y-32-i*6,3.2,ink)+E(x,y-23-i*6,6,4.5,pink)+R(x-5,y-13-i*6,10,7,wht,1)).join('')+G('translate(136 30) rotate(28)',R(-4,0,9,62,wood,3)+R(-26,-16,54,28,red,7)+R(-26,-16,12,28,yel,5)+R(16,-16,12,28,yel,5)),
+'traffic-light':tree(60,118,.95)+R(130,92,11,34,dgry,2)+R(112,8,48,92,ink,12)+R(160,14,8,80,dgry,3)+C(136,27,12,red)+C(136,54,12,yel)+C(136,81,12,grn)+L('M130 22a8 8 0 0 1 5-3M130 49a8 8 0 0 1 5-3M130 76a8 8 0 0 1 5-3',wht,2.5)+L('M178 124h40M182 116h32',wht,5)+palm(204,112,.7),
+'reaction-playground':L('M132 64L104 124M132 64L160 124',dbrn,6)+`<circle cx="132" cy="62" r="46" fill="none" stroke="${f(pur)}" stroke-width="6"/>`+L('M132 16V108M86 62H178M99 29L165 95M99 95L165 29',crm,3)+[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4,x=(132+46*Math.cos(a)).toFixed(1),y=62+46*Math.sin(a);return R(x-9,(y-3).toFixed(1),18,15,[red,yel,blu,grn][k%4],5)+R(x-5,y.toFixed(1),10,6,glow,2)}).join('')+C(132,62,8,yel)+R(92,120,80,8,brn,3)+tree(212,122,.7)+tree(56,122,.65),
+'christmas-hockey':E(138,116,78,16,sky)+E(138,114,66,12,wht)+P('M56 118L78 60 100 118z',dgrn)+P('M60 92L78 44 96 92z',grn)+C(78,42,6,yel)+C(72,80,4,red)+C(85,98,4,yel)+C(70,106,4,red)+L('M140 112V76h54v36M140 90h54M158 76v36M176 76v36',red,4)+L('M206 44L160 112H140',wood,8)+E(126,117,12,5,ink)+E(126,114,12,5,dgry),
+'left-right-pat':[[92,pink,'m-30 0',0],[170,blu,'',1]].map(([x,c,_,m])=>G(`translate(${x} 82) scale(${m?-1:1} 1)`,P('M-24 40V-6a8 8 0 0 1 15 0V-26a8 8 0 0 1 15 0V-10-20a8 8 0 0 1 15 0V8q8-10 14-4t-6 20L20 40z',c)+R(-26,34,48,12,wht,4))).join('')+L('M118 28H86m10-10L86 28l10 10M144 28h32m-10-10l10 10-10 10',yel,6)+tree(222,122,.6),
+'life-catch':C(96,34,14,red)+L('M96 21q2-8 8-9',dgrn,4)+P('M150 18h26v18a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z',sky)+L('M176 23q10 0 8 8t-9 6',sky,4)+P('M120 52q0-10 14-10t14 10v10h-28z',wood)+L('M96 58v10M134 70v9M162 52v14',crm,3)+P('M78 88h108l-12 36H90z',wood)+R(72,82,120,10,brn,5)+L('M100 96l4 26M120 96l2 26M144 96l-2 26M166 96l-4 26M86 106h92',dbrn,3)+tree(220,120,.6),
+'stroop-gonogo':L('M92 60L72 126M168 60l20 66M130 60v62',brn,6)+R(66,18,128,72,crm,6)+R(66,18,128,8,wood,4)+R(76,34,50,46,wht,5)+R(134,34,50,46,wht,5)+X(101,69,34,dblu,'紅')+X(159,69,34,red,'綠')+R(110,114,42,10,red,5),
+'tofu-tower':[[88,96,84],[98,72,74],[86,48,72],[100,24,62]].map(([x,y,w],k)=>P(`M${x+w} ${y}l12-8v24l-12 8z`,k%2?tan:'d9b375')+P(`M${x} ${y}l12-8h${w}l-12 8z`,wht)+R(x,y,w,24,k%2?wht:crm,2)).join('')+C(120,36,3,ink)+C(142,36,3,ink)+L('M127 40q4 4 8 0',ink,2.5)+C(113,41,3.5,pink)+C(149,41,3.5,pink)+P('M124 16q-2-14 12-14q-2 10-8 14z',grn)+tree(218,120,.75)+tree(56,120,.6),
+'supermarket-sort':P('M186 58l18-9v64l-18 10z',wood)+R(70,56,116,67,crm)+[0,1,2,3,4,5].map(k=>P(`M${64+k*21.3} 40h21.3l1 22a10.600 10 0 0 1-21.300 0z`,k%2?wht:red)).join('')+R(82,76,44,32,glow,2)+R(138,76,32,47,brn,2)+R(143,81,22,22,glow,2)+R(90,14,76,24,dblu,5)+L('M118 26H102m6-6l-6 6 6 6M138 26h16m-6-6l6 6-6 6',yel,4)+C(94,102,6,red)+C(106,102,6,grn)+C(118,102,6,yel)+tree(50,120,.8),
+'signal-monitor':L('M132 24V4M120 10q12-10 24 0',dgry,4)+C(132,6,5,red)+P('M176 30l18-9v92l-18 10z',navy)+R(88,28,88,95,dblu,3)+[0,1,2,3,4,5].map(k=>C(110+k%3*22,50+(k/3|0)*24,8,[grn,red,yel,yel,grn,sky][k])).join('')+R(116,94,32,29,ink,3)+R(122,99,20,12,glow,2)+tree(56,120,.85)+tree(216,120,.6),
+'fruit-vision':P('M62 62A58 58 0 0 0 178 62z',dgrn)+P('M68 62A52 52 0 0 0 172 62z',wht)+P('M74 62A46 46 0 0 0 166 62z',red)+[[96,76],[120,72],[144,76],[108,92],[132,92]].map(([x,y])=>P(`M${x} ${y}q5 7 0 10q-5-3 0-10z`,ink)).join('')+G('rotate(14 120 80)','')+C(190,102,21,ora)+L('M178 96a14 14 0 0 1 8-8',wht,3)+P('M190 82q8-12 18-6q-6 10-18 6z',grn)+L('M50 40Q120 8 206 44',glow,5)+palm(54,118,.7),
+'winter-treasure':C(132,100,30,wht)+C(132,58,22,wht)+C(132,24,0,wht)+P('M110 40h44v8h-44z',ink)+R(117,16,30,26,ink,3)+R(117,34,30,6,red)+P('M112 74q20 12 40 0v9q-20 12-40 0z',red)+P('M144 80l12 24h-11l-10-20z',red)+C(124,54,3,ink)+C(140,54,3,ink)+P('M132 58l18 5-18 4z',ora)+C(132,96,3.5,ink)+C(132,110,3.5,ink)+L('M104 92L78 72M80 82l-2-10-10 2M160 92l26-18',dbrn,4)+E(132,126,60,9,wht)+tree(210,120,.75)+C(210,97,5,wht),
+'winter-ispy':P('M66 118V66a20 20 0 0 1 40 0v14q10-14 19-6t-5 22L106 118z',red)+R(62,108,52,16,wht,6)+L('M74 74h24M74 86h24',yel,4)+G('translate(170 50)',[0,60,120].map(a=>`<g transform="rotate(${a})">${L('M0-30V30M-7-24l7 7 7-7M-7 24l7-7 7 7',sky,5)}</g>`).join(''))+glass(168,96,.95),
+'halloween-ispy':tree(56,118,.75)+E(110,88,28,34,dora)+E(162,88,28,34,dora)+E(124,88,28,37,ora)+E(148,88,28,37,ora)+P('M130 54q-2-22 16-26l5 9q-9 4-9 17z',dgrn)+P('M104 82l12-16 12 16zM144 82l12-16 12 16zM98 94q38 14 76 0q-10 24-38 24t-38-24z',glow)+R(122,97,8,8,dora)+R(142,107,8,8,dora),
+'halloween-eyes':P('M88 122V66a44 44 0 0 1 88 0v56l-15-12-14 12-15-12-15 12-14-12z',wht)+E(114,64,13,16,ink)+E(150,64,13,16,ink)+C(118,58,5,glow)+C(154,58,5,glow)+E(132,90,8,10,ink)+C(100,82,6,pink)+C(164,82,6,pink)+P('M88 76q-20 2-24 18q16 2 24-6zM176 76q20 2 24 18q-16 2-24-6z',wht)+C(212,110,14,ora)+R(209,92,6,8,dgrn),
+'halloween-find':P('M178 54l16-8v68l-16 10z',navy)+R(88,54,90,70,pur)+P('M78 58L133 14l55 44z',ink)+R(152,18,14,26,ink)+R(100,68,22,24,glow,2)+R(144,68,22,24,glow,2)+L('M111 68v24M100 80h22M155 68v24M144 80h22',ink,2.5)+P('M122 124V104a11 11 0 0 1 22 0v20z',dbrn)+P('M44 34q10-10 16 0q4-8 8 0q6-10 16 0q-8 0-10 9q-5-5-10 0q-5-5-10 0q-2-9-10-9zM196 22q8-8 13 0q3-6 6 0q5-8 13 0q-6 0-8 7q-4-4-8 0q-4-4-8 0q-2-7-8-7z',ink)+C(204,116,11,ora),
+'treasure-squad':P('M180 82l16-10v42l-16 10z',dbrn)+R(76,82,104,42,brn,3)+P('M76 78Q76 40 100 34L198 30Q184 46 180 78z',wood)+P('M84 78Q86 50 104 44L184 40Q176 54 172 78z',dbrn)+E(128,80,44,12,yel)+C(104,72,8,yel)+C(124,68,9,gold)+C(146,70,8,yel)+P('M156 60l10 8-6 12h-9l-6-12z',glow)+R(76,96,104,6,gold)+R(118,90,20,20,yel,3)+C(128,98,3.5,ink)+palm(56,116,.75),
+'spot-the-diff':[0,1].map(k=>G(`translate(${k*66} 0)`,L('M78 82L70 124M116 82l8 42',brn,5)+R(64,34,62,56,wood,4)+R(70,40,50,44,sky,1)+P('M70 84V72q14-14 26 0t24-4v16z',grn)+C(108,52,k?0:6,yel)+(k?P('M108 44l2.500 5 6 .8-4 4 1 6-5.500-3-5.500 3 1-6-4-4 6-.8z',red):'')+P('M80 72v-9l8-7 8 7v9z',k?pink:red))).join('')+glass(128,102,.55)+tree(222,120,.6),
+'grid-challenge':P('M174 26l12-7v92l-12 9z',brn)+R(82,26,92,94,wood,4)+[red,yel,blu,wht,grn,pink,blu,pur,yel].map((c,k)=>R(88+k%3*28,32+(k/3|0)*28,24,24,c,3)).join('')+tree(54,120,.85)+tree(216,120,.7),
+'mahjong-bingo':[[70,64,-4],[114,52,0],[158,64,4]].map(([x,y,r],k)=>G(`rotate(${r} ${x+18} ${y+30})`,P(`M${x+38} ${y}l9-6v54l-9 8z`,dgrn)+P(`M${x} ${y}l9-6h38l-9 6z`,grn)+R(x,y,38,56,wht,4)+[X(x+19,y+39,29,red,'中'),C(x+12,y+16,6,blu)+C(x+26,y+16,6,red)+C(x+12,y+40,6,grn)+C(x+26,y+40,6,blu)+C(x+19,y+28,6,dred),L(`M${x+11} ${y+10}v14M${x+19} ${y+10}v14M${x+27} ${y+10}v14M${x+11} ${y+32}v14M${x+19} ${y+32}v14M${x+27} ${y+32}v14`,dgrn,4.5)][k])).join('')+L('M52 26Q130 46 210 26',dbrn,2.5)+[[80,34,red],[130,38,yel],[180,34,red]].map(([x,y,c])=>E(x,y+6,9,8,c)).join(''),
+'memory-trio':card(88,80,44,64,-14,C(0,0,13,red))+card(174,80,44,64,14,R(-12,-12,24,24,grn,3))+card(131,72,46,68,0,P('M0-15L16 12H-16z',dblu))+C(66,122,5,yel)+C(131,122,5,yel)+C(196,122,5,yel)+tree(224,120,.55),
+'ot-memory-cloud':P('M78 92a22 22 0 0 1 4-43a32 32 0 0 1 60-10a26 26 0 0 1 38 22a17 17 0 0 1 0 31z',wht)+P('M78 92a22 22 0 0 1-15-12q60 10 128-2a17 17 0 0 1-11 14z',sky)+card(132,72,30,40,0,P('M0-9l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',yel))+L('M104 100v18M132 104v18M160 100v18',sky,4)+C(188,108,14,grn)+L('M181 108l5 6 9-11',wht,4)+tree(54,120,.7),
+'memory-pairs':card(100,76,54,76,-7,cherry(0,0,1.3))+card(164,76,54,76,7,cherry(0,0,1.3))+P('M132 26q-14-14-14-3q0 7 14 16q14-9 14-16q0-11-14 3z',pink)+tree(222,122,.6),
+'daily-objects':R(62,96,144,10,wood,3)+L('M76 106v18M192 106v18',brn,6)+R(80,56,30,40,blu,6)+R(89,44,12,12,wht)+L('M95 44v-8h12',ink,4)+R(84,68,22,14,wht,2)+P('M126 64h30v24a8 8 0 0 1-8 8h-14a8 8 0 0 1-8-8z',yel)+L('M156 70q12 0 10 9t-11 8',yel,5)+R(172,62,22,34,sky,3)+L('M178 62L170 36M187 62l6-28',pink,5)+L('M168 36l6-2M191 34l6 2',wht,8)+palm(218,122,.6),
+'missing-showcase':P('M182 22l14-8v96l-14 12z',brn)+R(78,22,104,102,wood,4)+R(84,28,92,42,glow,2)+R(84,76,92,42,glow,2)+P('M94 68V50l8-8 8 8v18z',red)+C(130,58,10,yel)+R(126,46,8,5,dora)+`<rect x="150" y="44" width="20" height="24" rx="3" fill="none" stroke="${f(ink)}" stroke-width="2.500" stroke-dasharray="4 4"/>`+C(102,105,11,blu)+P('M122 116V98h18v18z',pur)+X(160,113,24,ink,'？')+tree(52,120,.8),
+'block-changes':box3(82,86,36,red,dred)+box3(128,86,36,blu,dblu)+box3(82,48,36,yel,gold)+`<rect x="136" y="44" width="34" height="34" rx="2" fill="none" stroke="${f(wht)}" stroke-width="3" stroke-dasharray="6 6"/>`+L('M102 30Q126 4 152 28m0-13v13h-13',ora,5)+tree(210,120,.85),
+'block-detective':box3(74,88,34,grn,dgrn)+box3(116,88,34,yel,gold)+box3(94,52,34,pink,'bd5d40')+P('M76 40q0-8 14-10q2-22 24-22t24 22q14 2 14 10q-38 10-76 0z',brn)+P('M90 30q24 8 48 0v-7q-24 8-48 0z',red)+glass(176,76,1.25),
+'maze-delivery':P('M190 40l12-6v76l-12 10z',dgrn)+R(66,40,124,80,dgrn,4)+L('M80 120V98h26V76H80V54h50v44M154 120V98M106 54v0M154 40V76h22M130 98h24',tan,8)+R(172,96,40,30,wood,2)+P('M172 96l8-8h40l-8 8zM212 96l8-8v30l-8 8z','d9b375')+R(188,96,8,30,yel)+P('M60 30l22-7v14z',red)+L('M60 22v30',ink,3),
+'color-exit':R(72,30,112,92,crm,5)+R(80,38,96,76,'d9b375',2)+R(176,56,12,30,red)+L('M194 71h26m-10-10l10 10-10 10',red,6)+R(134,57,38,28,red,3)+R(84,42,22,44,blu,3)+R(110,42,44,11,yel,3)+R(84,90,44,20,grn,3)+R(134,90,20,20,gry,3)+tree(50,120,.75),
+'pipe-connect':L('M60 112H100V58H150V96H196',dblu,20)+L('M60 112H100V58H150V96H196',blu,12)+L('M60 108H96',sky,3)+[[100,112],[100,58],[150,58],[150,96]].map(([x,y])=>R(x-13,y-13,26,26,dblu,5)+R(x-9,y-9,18,18,blu,3)).join('')+L('M125 48V34M112 34h26',red,6)+P('M206 98q10 14 0 20q-10-6 0-20z',glow)+R(188,84,8,24,dblu,2)+tree(214,82,.55),
+'traffic-puzzle':P('M44 112Q130 90 220 104L226 126Q130 146 40 132z',dgry)+L('M62 122l20-2M104 118h22M148 118l22 2',wht,4)+car(88,92,red,dred,1.05)+R(196,56,6,52,brn)+P('M180 34h34l14 13-14 13h-34z',grn)+L('M188 47h22m-8-8l8 8-8 8',wht,4.5)+tree(58,96,.75),
+'red-car-escape':R(66,30,132,92,gry,6)+R(72,36,120,80,crm,3)+R(192,64,10,28,crm)+R(80,42,28,42,blu,6)+R(84,50,20,8,glow,2)+R(154,42,28,34,yel,6)+R(158,48,20,7,glow,2)+R(118,90,64,22,grn,6)+R(164,94,8,14,glow,2)+R(112,64,54,20,red,7)+R(150,67,8,14,glow,2)+R(120,67,7,14,glow,2)+L('M174 78h36m-10-9l10 9-10 9',ora,5)+tree(48,120,.7),
+'tower-of-hanoi':[84,134,184].map(x=>R(x-3.5,40,7,78,brn,3)).join('')+R(54,114,160,12,wood,4)+R(58,102,52,13,red,6)+R(63,89,42,13,ora,6)+R(69,76,30,13,yel,6)+R(117,102,34,13,blu,6)+R(173,102,22,13,grn,6)+P('M184 40l20-8-20-8z',red)+L('M184 24v20',brn,4),
+'laundry-station':P('M136 46l14-8v76l-14 10z',gry)+R(66,46,70,78,wht,5)+R(72,52,58,12,sky,3)+C(80,58,3,red)+C(90,58,3,grn)+C(101,94,24,dgry)+C(101,94,18,glow)+P('M85 98q8-8 16 0t16 0a16 16 0 0 1-32 0z',blu)+L('M152 40Q186 52 222 36M222 36V122',dbrn,3)+P('M160 45l12-2 8 5 8-3 9 9-7 7-3-2v20h-20v-20l-4 2-6-8z',red)+P('M200 46h16l-2 32h-5l-1-18-2 18h-6z',dblu)+C(74,34,6,wht)+C(88,24,8,glow)+C(104,34,5,wht),
+'clock-reading':L('M100 112l-14 14M164 112l14 14',dbrn,7)+C(98,34,14,gold)+C(166,34,14,gold)+L('M132 24v-8M120 16h24',dbrn,5)+C(132,74,46,red)+C(132,74,37,glow)+[0,1,2,3,4,5,6,7,8,9,10,11].map(k=>`<path d="M132 42v${k%3?4:8}" stroke="${f(ink)}" stroke-width="${k%3?2.5:4}" transform="rotate(${k*30} 132 74)"/>`).join('')+L('M132 74V52M132 74l16 10',ink,5)+C(132,74,4.5,red)+tree(218,122,.65),
+'shopping-cashier':P('M84 82h92l14 40H70z',dblu)+R(66,112,128,13,navy,3)+R(98,30,64,30,ink,5)+R(103,35,54,20,glow,2)+X(130,52,17,ink,'$ 50')+R(124,60,12,22,dgry)+[0,1,2,3,4,5,6,7].map(k=>R(98+k%4*17,88+(k/4|0)*11,12,7,[wht,wht,wht,yel][k%4],2)).join('')+P('M170 82V50h22v32l-4-4-4 4-4-4-4 4-3-4z',wht)+L('M175 58h12M175 65h12',gry,2.5)+E(210,120,14,5,gold)+E(210,114,14,5,yel)+E(210,108,14,5,gold)+E(210,103,14,5,yel)+tree(48,118,.7),
+'four-color':[[red,-15,78,84],[yel,-5,113,74],[grn,5,150,74],[blu,15,185,84]].map(([c,r,x,y],k)=>card(x,y,40,62,r,R(-15,-26,30,52,c,4)+X(0,11,30,wht,k+1))).join('')+R(70,114,122,10,wood,4),
+'four-numbers':L('M50 40Q132 66 214 40',dbrn,3)+[[70,46,red,3],[110,53,yel,8],[152,53,blu,5],[192,46,grn,1]].map(([x,y,c,t])=>P(`M${x-17} ${y}h34v34l-17 12-17-12z`,c)+X(x,y+29,26,c===yel?ink:wht,t)).join('')+L('M50 34V122M214 34V122',brn,6)+C(50,32,6,yel)+C(214,32,6,yel)+R(108,108,48,16,wood,4)+P('M118 108l5-14h18l5 14z',yel),
+'number-tiles':P('M56 112l12-16h136l10 16z','d9b375')+R(56,110,158,14,wood,4)+[[68,7,red],[104,8,dblu],[140,9,dgrn],[176,'★',ora]].map(([x,t,c],k)=>P(`M${x+30} ${58}l7-5v46l-7 5z`,'d9b375')+R(x,58,31,46,wht,4)+X(x+15.500,89,25,c,t)).join('')+tree(48,108,.6)+C(130,34,9,yel)+L('M130 18v-4M144 34h5M116 34h-5M140 24l3-3M120 24l-3-3',yel,4),
+'living-decision':R(120,14,14,50,wood,6)+L('M122 26l8 5M122 38l8 5',brn,3)+C(158,56,14,red)+L('M158 43q2-7 8-8',dgrn,4)+P('M88 62q-10-24 4-32q4 8 4 14q4-12 14-12q2 18-10 30z',grn)+P('M176 64l14-9v60l-14 9z',wood)+P('M82 64h94v60H82z','d9b375')+L('M108 64q0-20 21-20t21 20',brn,4)+G('rotate(10 196 98)',P('M182 92l12-10h30v26h-30l-12-10z',yel)+C(192,95,3,ink)+X(210,102,17,ink,'$'))+L('M100 92l8 9 17-19',grn,6)+tree(52,120,.75)
+});
 const base=i=>`<ellipse class="halo" cx="130" cy="120" rx="150" ry="98" fill="url(#gl)"/><ellipse cx="130" cy="141" rx="128" ry="44" fill="#5558a8"/><g class="halo"><ellipse cx="130" cy="146" rx="122" ry="42" fill="#e8a05c" opacity=".75"/><path d="M60 184h60M96 192h76M150 182h50" stroke="#ffc766" stroke-width="4" stroke-linecap="round" opacity=".8"/></g><g transform="${i%2?'matrix(-1 0 0 1 260 0)':''}"><path d="M20 134Q20 106 74 100T190 100T242 132Q238 166 172 170T60 166T20 134z" fill="var(--hd9b375)"/><path d="M20 128Q20 100 74 94T190 94T242 126Q238 158 172 162T60 158T20 128z" fill="var(--hf6dfa6)"/><path d="M30 119Q36 95 82 88T184 87T230 117Q224 141 166 143T74 141T30 119z" fill="var(--h86c466)"/></g><ellipse cx="146" cy="126" rx="72" ry="10" fill="var(--h4c8f4a)" opacity=".5"/>`;
 const done='<g class="pole"><circle cx="38" cy="88" r="42" fill="url(#gl)"/><path d="M24 136V62h16" fill="none" stroke="#5b3a2a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 62v8" stroke="#5b3a2a" stroke-width="2.500"/><ellipse cx="40" cy="85" rx="15" ry="15" fill="#ff9d4d"/><ellipse cx="40" cy="85" rx="7" ry="15" fill="#ffe08f"/><path d="M32 70h16M32 100h16" stroke="#5b3a2a" stroke-width="4" stroke-linecap="round"/></g>';
 const over='',under='',lockC=['#e4e2ff','#34357c'];
@@ -99,54 +217,76 @@ const valid=d=>d&&typeof d==='object'&&d.done&&typeof d.done==='object';
 try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d))S={done:d.done,all:!!d.all}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const got=i=>Array.isArray(S.done[ISLES[i].id])?S.done[ISLES[i].id]:[],clear=i=>got(i).length>0;
-const open=i=>S.all||i===0||clear(i-1)||clear(i);
-const nextUp=()=>ISLES.findIndex((_,i)=>!clear(i));
-let at=-1,frame=null,layout='';
+const open=i=>S.all||ISLES[i].k===0||clear(i-1)||clear(i);
+const inSea=a=>SEAS[a].l.map((_,k)=>FIRST[a]+k),lit=a=>inSea(a).filter(clear).length;
+const nextUp=a=>{const i=inSea(a).find(i=>!clear(i));return i===undefined?-1:i};
+const nextSea=()=>{for(let k=1;k<=SEAS.length;k++){const a=(sea+k)%SEAS.length;if(nextUp(a)>=0)return a}return -1};
+const pageOf=i=>PAGES[ISLES[i].sea].findIndex(p=>p.includes(i));
+let at=-1,frame=null,layout='',sea=0,page=0,shown='';
 
-$('world').insertAdjacentHTML('beforeend',ISLES.map((d,i)=>`<button class="isle" id="i-${d.id}">${isle(d,i)}<span class="sign"></span></button>`).join('')+
+$('world').insertAdjacentHTML('beforeend',
 `<div id="boat" aria-hidden="true"><svg viewBox="0 0 90 90"><ellipse cx="45" cy="81" rx="40" ry="6" fill="#1d3a5a" opacity=".25"/><path d="M52 6h4v58h-4z" fill="#6b4a35"/><path d="M59 9q26 22 25 47H59z" fill="#f6ead8"/><path d="M59 40q16-2 24 5l1 11H59z" fill="#ffc766"/><path d="M24 64q0-11 12-11t12 11z" fill="#4a3f7c"/><path d="M25 42l1-13 8 7h5l8-7 1 13q0 13-12 13T25 42z" fill="#fff3de"/><path d="M27 31l5 5-5 3zM47 31l-6 5 6 3z" fill="#f0a98c"/><path d="M30 45q2 2 4 0M39 45q2 2 4 0" fill="none" stroke="#2a2650" stroke-width="1.800" stroke-linecap="round"/><path d="M36.500 47.500v2" stroke="#2a2650" stroke-width="1.800"/><path d="M6 62h78q-4 20-18 20H24Q10 82 6 62z" fill="#8a5638"/><path d="M6 62h78l-1 5H7z" fill="#e0a064"/></svg></div>`);
-ISLES.forEach((d,i)=>$('i-'+d.id).onclick=()=>open(i)?enter(i):tell('「'+d.n+'」還沒開放，先完成「'+ISLES[i-1].n+'」。'));
-
+$('seas').innerHTML=`<div role="tablist" style="display:contents">${SEAS.map((_,a)=>`<button class="tab" role="tab" id="t-${a}"></button>`).join('')}</div><div id="pages"><button id="prev" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><span></span><button id="more" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>`;
+const go=(a,p)=>{sea=a;page=Math.max(0,Math.min(PAGES[a].length-1,p));map()};
+// 切到某片海時，直接停在下一座要玩的島那一頁
+const visit=a=>go(a,Math.max(0,nextUp(a)<0?0:pageOf(nextUp(a))));
+SEAS.forEach((_,a)=>$('t-'+a).onclick=()=>visit(a));
+$('prev').onclick=()=>go(sea,page-1);$('more').onclick=()=>go(sea,page+1);
 function tell(t){$('say').textContent=t}
 function waves(){return [[8,8],[33,45],[66,10],[92,52],[64,47],[34,92],[6,54],[95,8],[66,95]].map(([x,y])=>`<path d="M${x-2} ${y}q1-1.200 2 0t2 0" fill="none" stroke="${wave}" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}
 function map(){
- const r=$('map').getBoundingClientRect();layout=innerWidth/innerHeight<.95?'tall':'wide';$('map').className=layout;
- const P=POS[layout],n=nextUp(),here=n<0?ISLES.length-1:n;
+ layout=innerWidth/innerHeight<.95?'tall':'wide';$('map').className=layout;
+ const V=PAGES[sea][page],P=POS[layout][V.length],n=nextUp(sea),total=SEAS[sea].l.length,sig=sea+'-'+page;
+ if(shown!==sig){shown=sig;$('world').querySelectorAll('.isle').forEach(b=>b.remove());
+  $('boat').insertAdjacentHTML('beforebegin',V.map(i=>`<button class="isle" id="i-${ISLES[i].id}">${isle(ISLES[i],ISLES[i].k)}<span class="sign"></span></button>`).join(''));
+  V.forEach(i=>$('i-'+ISLES[i].id).onclick=()=>open(i)?enter(i):tell('「'+ISLES[i].n+'」還沒開放，先完成「'+ISLES[i-1].n+'」。'));
+  $('boat').style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>$('boat').style.transition=''))}
+ SEAS.forEach((q,a)=>{const b=$('t-'+a),c=lit(a);b.innerHTML=`<b>${q.n}</b><small>${q.t} ${c}/${q.l.length}</small>`;b.setAttribute('aria-selected',a===sea);b.classList.toggle('full',c===q.l.length)});
+ $('pages').hidden=PAGES[sea].length<2;$('pages').children[1].textContent=(page+1)+' / '+PAGES[sea].length;$('prev').disabled=page===0;$('more').disabled=page===PAGES[sea].length-1;
  $('sea').innerHTML=seaArt(layout)+waves()+P.slice(1).map((p,i)=>{const a=P[i],bend=[(a[0]+p[0])/2+(Math.abs(a[0]-p[0])<3?7:0),(a[1]+p[1])/2+(Math.abs(a[0]-p[0])<3?0:6)];
-  const[c,wd,ds]=line(clear(i));return `<path d="M${a} Q${bend} ${p}" fill="none" stroke="${c}" stroke-width="${wd}" stroke-linecap="round" stroke-dasharray="${ds}" vector-effect="non-scaling-stroke"/>`}).join('');
- ISLES.forEach((d,i)=>{const b=$('i-'+d.id),L=got(i),o=open(i);b.style.left=P[i][0]+'%';b.style.top=P[i][1]+'%';b.className='isle'+(o?'':' shut')+(L.length?' done':'')+(i===n&&o?' now':'');
-  b.setAttribute('aria-label',`第 ${i+1} 座島，${d.n}，${o?L.length?'已完成 '+L.map(l=>LEVELS[l]).join('、'):'可以玩':'尚未解鎖'}`);
-  b.lastChild.innerHTML=`${i+1}. ${d.n}<small>${o?d.s+(L.length?`<span class="lv">${LEVELS.map((_,l)=>`<i class="${L.includes(l)?'f':''}"></i>`).join('')}</span>`:''):'尚未解鎖'}</small>`});
- $('boat').style.left=`calc(${P[here][0]}% - var(--w)*.4)`;$('boat').style.top=`calc(${P[here][1]}% + var(--w)*.06)`;
- $('sail').textContent=n<0?'再玩第一座島':'出發';
- tell(n<0?'六座島都點亮了，大家一起完成了整趟航程！':n===0?'第一站：'+ISLES[0].n+'。完成一題，就能開往下一座島。':'下一站：'+ISLES[n].n+'。已經完成 '+ISLES.filter((_,i)=>clear(i)).length+' 座島。');
+  const[c,wd,ds]=line(clear(V[i]));return `<path d="M${a} Q${bend} ${p}" fill="none" stroke="${c}" stroke-width="${wd}" stroke-linecap="round" stroke-dasharray="${ds}" vector-effect="non-scaling-stroke"/>`}).join('');
+ V.forEach((i,j)=>{const d=ISLES[i],b=$('i-'+d.id),L=got(i),o=open(i);b.style.left=P[j][0]+'%';b.style.top=P[j][1]+'%';b.className='isle'+(o?'':' shut')+(L.length?' done':'')+(i===n&&o?' now':'');
+  b.setAttribute('aria-label',`第 ${d.k+1} 座島，${d.n}，${o?L.length?'已完成'+(d.lv?' '+L.map(l=>LEVELS[l]).join('、'):''):'可以玩':'尚未解鎖'}`);
+  b.lastChild.innerHTML=`${d.k+1}. ${d.n}<small>${o?d.s+(L.length&&d.lv?`<span class="lv">${LEVELS.map((_,l)=>`<i class="${L.includes(l)?'f':''}"></i>`).join('')}</span>`:''):'尚未解鎖'}</small>`});
+ // 小船停在下一座要玩的島；那座島不在這一頁時，停在這一頁最後完成的島或第一座島
+ const h=Math.max(0,n<0?V.length-1:V.includes(n)?V.indexOf(n):V[0]>n?0:V.length-1);
+ $('boat').style.left=`calc(${P[h][0]}% - var(--w)*.4)`;$('boat').style.top=`calc(${P[h][1]}% + var(--w)*.06)`;
+ $('sail').textContent=n>=0?'出發':nextSea()>=0?'前往下一片海':'再玩一次';
+ tell(n<0?(nextSea()<0?ISLES.length+' 座島全部點亮了，大家一起完成了整趟航程！':SEAS[sea].n+'的 '+total+' 座島都點亮了！換一片海繼續玩吧。'):
+  '下一站：'+ISLES[n].n+'。'+(lit(sea)?SEAS[sea].n+'已經點亮 '+lit(sea)+' 座島。':'完成後就能開往下一座島。'));
  $('all').textContent=S.all?'恢復依序解鎖':'開放所有島';
 }
-function goal(win){const last=at===ISLES.length-1;$('bar').className=win?'win':'';$('next').hidden=!win;
- $('next').textContent=nextUp()<0?'回地圖看成果':'開往下一座島';
- $('goal').textContent=win||((at+1)+'. '+ISLES[at].n+'：'+(clear(at)?'已經完成過，可以挑戰別的難度。':last?'完成一題，就走完整趟航程。':'完成一題，就能解鎖下一座島。'))}
-function enter(i){at=i;frame=document.createElement('iframe');frame.title=ISLES[i].n;frame.src='games/'+ISLES[i].id+'.html';$('play').append(frame);$('play').hidden=false;goal();$('back').focus({preventScroll:true})}
-function home(){if(frame)frame.remove();frame=null;const was=at;at=-1;$('play').hidden=true;requestAnimationFrame(()=>requestAnimationFrame(map));if(was>=0)$('sail').focus({preventScroll:true})}
+const last=i=>ISLES[i].k===SEAS[ISLES[i].sea].l.length-1;
+function goal(win){const d=ISLES[at];$('bar').className=win?'win':'';$('next').hidden=!win;$('mark').hidden=!!win||d.lv||clear(at);
+ $('next').textContent=nextUp(d.sea)<0?'回地圖看成果':'開往下一座島';
+ $('goal').textContent=win||((d.k+1)+'. '+d.n+'：'+(clear(at)?'已經完成過，可以再玩一次'+(d.lv?'或挑戰別的難度。':'。'):(d.lv?'完成一題，':HOW[d.id]||'完成一回合，')+(last(at)?'就走完'+SEAS[d.sea].n+'。':'就能解鎖下一座島。')))}
+function enter(i){at=i;frame=document.createElement('iframe');frame.title=ISLES[i].n;frame.allow='fullscreen';frame.src='games/'+ISLES[i].id+(ISLES[i].lv?'.html':'/index.html');$('play').append(frame);$('play').hidden=false;goal();$('back').focus({preventScroll:true})}
+function home(){if(frame)frame.remove();frame=null;const was=at;at=-1;$('play').hidden=true;
+ if(was>=0){sea=ISLES[was].sea;const n=nextUp(sea);page=pageOf(n>=0&&clear(was)?n:was)}
+ requestAnimationFrame(()=>requestAnimationFrame(map));if(was>=0)$('sail').focus({preventScroll:true})}
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||!e.data)return;const d=e.data;
  if((d.isle==='new'||d.isle==='shown')&&!$('next').hidden)return;
  if(d.isle==='shown')goal('這題看過答案或示範了。按遊戲裡的「重新開始」或換一題，自己完成一次就能點亮。'),$('bar').className='',$('next').hidden=true;
  if(d.isle==='new')goal();
- if(d.isle==='win'&&Number.isInteger(d.level)&&LEVELS[d.level]){const first=!clear(at),L=got(at);if(!L.includes(d.level))S.done[ISLES[at].id]=[...L,d.level].sort();save();
-  goal(first&&nextUp()<0?'完成！六座島都點亮了。':first&&at<ISLES.length-1?'完成！「'+ISLES[at+1].n+'」解鎖了。':'完成「'+LEVELS[d.level]+'」難度！')}});
+ if(d.isle==='win')win(d.level)});
+function win(l){const d=ISLES[at],first=!clear(at),L=got(at);if(d.lv){if(!Number.isInteger(l)||!LEVELS[l])return}else l=0;
+ if(!L.includes(l))S.done[d.id]=[...L,l].sort();save();
+ goal(first&&nextUp(d.sea)<0?'完成！'+SEAS[d.sea].n+'的島都點亮了。':first&&!last(at)?'完成！「'+ISLES[at+1].n+'」解鎖了。':d.lv?'完成「'+LEVELS[l]+'」難度！':'完成！「'+d.n+'」點亮了。')}
+$('mark').onclick=()=>{win(0);$('next').focus({preventScroll:true})};
 const full=()=>{const no=()=>{($('play').hidden?$('say'):$('goal')).textContent='這裡無法切換全螢幕，請改按鍵盤 F11。'};try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen();r&&r.catch(no)}}catch(e){no()}};
 $('full').onclick=$('full2').onclick=full;
 $('back').onclick=$('next').onclick=home;
-$('sail').onclick=()=>enter(Math.max(0,nextUp()));
+$('sail').onclick=()=>{const n=nextUp(sea),a=nextSea();if(n>=0)enter(n);else if(a>=0)visit(a);else enter(FIRST[sea])};
 const SETP='需要跳過某座島時，可以開放所有島，已經點亮的燈會保留。換一組人玩時，請從頭開始。';let sure=false;
 const calm=()=>{sure=false;$('zero').textContent='從頭開始';$('setp').textContent=SETP};
 $('lead').onclick=()=>{calm();$('set').showModal()};
 $('shut').onclick=()=>$('set').close();
 $('all').onclick=()=>{S.all=!S.all;save();map();$('set').close()};
-$('zero').onclick=()=>{if(!sure){sure=true;$('setp').textContent='所有的燈都會拿掉，只留第一座島開放。確定嗎？';$('zero').textContent='確定，全部清除';return}S={done:{},all:false};save();map();$('set').close()};
+$('zero').onclick=()=>{if(!sure){sure=true;$('setp').textContent='六片海的燈都會拿掉，每片海只留第一座島開放。確定嗎？';$('zero').textContent='確定，全部清除';return}S={done:{},all:false};save();visit(0);$('set').close()};
 addEventListener('resize',map);
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({done:S.done,all:S.all,at}));
-const start=d=>{if(valid(d)){S={done:d.done,all:!!d.all};if(ISLES[d.at]&&open(d.at)){map();enter(d.at);return}}map()};
-map();if(hot&&hot.ready)hot.ready(start);
+const start=d=>{if(valid(d)){S={done:d.done,all:!!d.all};if(ISLES[d.at]&&open(d.at)){visit(ISLES[d.at].sea);enter(d.at);return}}visit(0)};
+visit(0);if(hot&&hot.ready)hot.ready(start);
 }
 </script></body></html>
